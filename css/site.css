@@ -10,16 +10,13 @@
 
 :root {
   /* Palette: cool concrete, like an untextured greybox level. Ink for text,
-     one electric blue for the "flipped" accent. Orange only marks the
-     server in the netcode simulation. */
+     one electric blue for the "flipped" accent. */
   --bg:      #D9DDD6;
   --bg-2:    #CDD2CA;
   --ink:     #1C2126;
   --mute:    #535C57;
   --line:    #B3BAB1;
   --accent:  #2F5BFF;
-  --client:  #2F5BFF;
-  --server:  #D9480F;
 
   /* One variable family. Display text uses the wide end of its width axis,
      body text the normal width. */
@@ -150,31 +147,11 @@ p { margin: 0 0 1em; }
 .is-loaded .flip .ch { transform: none; opacity: 1; transition: transform .7s var(--ease-bounce), opacity .2s; transition-delay: calc(.55s + var(--i) * 45ms); }
 .is-loaded .hero-foot, .is-loaded .floor, .is-loaded .side { opacity: 1; transition: opacity .8s 1s; }
 
-/* ---------- Netcode simulation ----------------------------------------- */
-.netsim { position: relative; }
-.netsim canvas { width: 100%; aspect-ratio: 5 / 4; }
-.netsim-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; margin-top: 1rem; font-size: var(--t-sm); color: var(--mute); }
-.netsim-controls label { display: flex; align-items: center; gap: .75rem; }
-.netsim-controls output { color: var(--ink); font-variant-numeric: tabular-nums; min-width: 4.5ch; }
-.netsim input[type="range"] { accent-color: var(--client); width: 9rem; }
-.legend { display: flex; gap: 1.25rem; }
-.legend span { display: inline-flex; align-items: center; gap: .45rem; }
-.legend span::before { content: ""; width: 10px; height: 10px; border-radius: 50%; }
-.legend .is-client::before { background: var(--client); }
-.legend .is-server::before { background: var(--server); }
-.netsim-note { margin-top: .5rem; font-size: var(--t-sm); color: var(--mute); opacity: .75; }
-
 /* ---------- Sections ---------------------------------------------------- */
 .section { padding-block: clamp(4rem, 10vh, 7rem); border-top: 1px solid var(--line); }
 .section-head { display: flex; justify-content: space-between; align-items: end; gap: 2rem; margin-bottom: 3rem; }
 .section-head h2 { font-size: var(--t-h2); }
 .section-head p { color: var(--mute); max-width: 28em; margin: 0; }
-
-/* Netcode section: text on the left, live simulation on the right. */
-.netcode { display: grid; grid-template-columns: 1fr 1.2fr; gap: clamp(2rem, 5vw, 5rem); align-items: center; }
-.netcode h2 { font-size: var(--t-h2); margin-bottom: 1.5rem; }
-.netcode p { color: var(--mute); max-width: 30em; }
-.netsim canvas { background: var(--bg-2); border: 2px solid var(--ink); }
 
 /* ---------- Featured project (BREACH) ----------------------------------- */
 .feature { display: grid; grid-template-columns: 1.3fr 1fr; gap: clamp(2rem, 4vw, 4rem); align-items: center; text-decoration: none; }
@@ -309,7 +286,7 @@ p { margin: 0 0 1em; }
 
 /* ---------- Responsive -------------------------------------------------- */
 @media (max-width: 900px) {
-  .netcode, .feature, .about, .case, .system { grid-template-columns: 1fr; }
+  .feature, .about, .case, .system { grid-template-columns: 1fr; }
   .side { display: none; }
   .floor ul { grid-template-columns: 1fr; }
   .floor li + li { border-left: 0; border-top: 1px solid var(--line); }

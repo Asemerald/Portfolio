@@ -125,30 +125,6 @@
       </div>
     </section>
 
-    <!-- Netcode ----------------------------------------------------------->
-    <section class="section" id="netcode">
-      <div class="wrap netcode">
-        <div>
-          <h2>What I do every tick</h2>
-          <p>In a server-authoritative shooter, the client moves the player the moment a key is pressed, the server applies the same input a few milliseconds later and has the final word. When the two disagree, the client corrects itself without the player noticing.</p>
-          <p>This is a live, simplified version of that loop. Raise the latency and watch the gap and the corrections grow.</p>
-        </div>
-        <figure class="netsim" data-netsim>
-          <canvas role="img" aria-label="Animated diagram: a client predicts its movement immediately, the server applies the inputs after a delay and sometimes corrects the client."></canvas>
-          <figcaption>
-            <div class="netsim-controls">
-              <label>Round trip
-                <input type="range" min="20" max="300" step="10" value="120" aria-label="Simulated round trip latency">
-                <output>120 ms</output>
-              </label>
-              <span class="legend"><span class="is-client">Predicted</span><span class="is-server">Authoritative</span></span>
-            </div>
-            <p class="netsim-note">Simulation running in your browser. No numbers here are measured from a real game.</p>
-          </figcaption>
-        </figure>
-      </div>
-    </section>
-
     <!-- About ----------------------------------------------------------->
     <section class="section" id="about">
       <div class="wrap">
@@ -204,6 +180,5 @@
   </footer>
 
   <script src="js/site.js"></script>
-  <script src="js/netsim.js"></script>
 </body>
 </html>
