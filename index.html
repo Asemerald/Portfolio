@@ -27,7 +27,7 @@
 
   <main id="main">
     <!-- Stage ------------------------------------------------------------
-         One pinned screen that plays through every project as you scroll.
+         One pinned screen that plays through the whole home page as you scroll.
          Without JavaScript or with reduced motion, the scenes simply stack.
          See js/stage.js for how it works. -->
     <section class="stage" data-stage>
@@ -35,7 +35,7 @@
         <article class="scene scene--intro" data-scene="Intro">
           <h1 class="scene-title intro-title" data-title>
             <span class="line">Gameplay</span>
-            <span class="line">&amp; <span data-flip>network</span></span>
+            <span class="line">&amp; <span data-accent>network</span></span>
             <span class="line">programmer</span>
           </h1>
           <div class="scene-body">
@@ -55,7 +55,7 @@
 
         <span class="stage-anchor" id="work"></span>
 
-        <article class="scene" data-scene="BREACH">
+        <article class="scene scene--breach" data-scene="BREACH">
           <h2 class="scene-title vt-breach" data-title>BREACH</h2>
           <div class="scene-body">
             <div class="scene-text">
@@ -160,20 +160,25 @@
           </div>
         </article>
 
-        <div class="glyphs" aria-hidden="true"></div>
-        <nav class="floor" aria-label="Scenes"></nav>
-      </div>
-    </section>
+        <span class="stage-anchor" id="about"></span>
 
-    <!-- About ----------------------------------------------------------->
-    <section class="section" id="about">
-      <div class="wrap">
-        <div class="about">
-          <div class="intro">
+        <article class="scene scene--about" data-scene="About">
+          <h2 class="scene-title" data-title>About</h2>
+          <div class="scene-body scene-body--flow">
+            <div class="scene-pan">
+              <div class="intro">
             <p>I build gameplay systems in Unreal Engine 5 with C++ and Blueprints, with a strong focus on 3C and game feel.</p>
             <p>My network background means my features ship replicated, server-authoritative and profiled. I am finishing a master's in Game Programming &amp; Management at Rubika and I'm looking for a gameplay or network programmer role from June 2027.</p>
           </div>
-          <div class="skills">
+            </div>
+          </div>
+        </article>
+
+        <article class="scene" data-scene="Skills">
+          <h2 class="scene-title" data-title>Skills</h2>
+          <div class="scene-body scene-body--flow">
+            <div class="scene-pan">
+              <div class="skills">
             <div>
               <h3>Gameplay</h3>
               <ul><li>UE C++ and Blueprints</li><li>3C, CMC and game feel</li><li>Designer tools</li></ul>
@@ -191,33 +196,46 @@
               <ul><li>C++, C#, JavaScript, Python</li><li>Unreal Engine, Unity</li><li>FMOD, Steamworks</li></ul>
             </div>
           </div>
-        </div>
+            </div>
+          </div>
+        </article>
 
-        <ol class="timeline" reversed>
+        <article class="scene" data-scene="Background">
+          <h2 class="scene-title" data-title>Background</h2>
+          <div class="scene-body scene-body--flow">
+            <div class="scene-pan">
+              <ol class="timeline" reversed>
           <li><span class="when">2023 to 2027</span><span><strong>Master's, Game Programming &amp; Management</strong><br><span class="where">Rubika, Valenciennes</span></span></li>
           <li><span class="when">2025 to 2027</span><span><strong>Student union president</strong><br><span class="where">Rubika, Valenciennes. Elected in 2025 and 2026.</span></span></li>
           <li><span class="when">2021 to 2023</span><span><strong>Bachelor's, Game Design</strong><br><span class="where">Rubika, Valenciennes</span></span></li>
         </ol>
-      </div>
-    </section>
+            </div>
+          </div>
+        </article>
 
-    <!-- Contact --------------------------------------------------------->
-    <section class="section contact" id="contact">
-      <div class="wrap">
-        <h2>Let's build something online</h2>
-        <a class="mail" href="mailto:tdruesne05@gmail.com">tdruesne05@gmail.com</a>
-        <div class="socials">
+        <span class="stage-anchor" id="contact"></span>
+
+        <article class="scene scene--contact" data-scene="Contact">
+          <h2 class="scene-title" data-title>Let's build something online</h2>
+          <div class="scene-body scene-body--flow">
+            <div class="scene-pan">
+              <a class="mail" href="mailto:tdruesne05@gmail.com">tdruesne05@gmail.com</a>
+              <div class="socials">
           <a href="https://github.com/Asemerald">GitHub</a>
           <a href="https://www.linkedin.com/in/thomas-druesne/">LinkedIn</a>
           <a href="https://aseuh.itch.io/">itch.io</a>
         </div>
+              <p class="colophon"><span>Thomas Druesne</span><span>English C2, French native</span></p>
+            </div>
+          </div>
+        </article>
+
+        <div class="glyphs" aria-hidden="true"></div>
+        <nav class="floor" aria-label="Scenes"></nav>
       </div>
     </section>
-  </main>
 
-  <footer class="site-footer">
-    <div class="wrap"><span>Thomas Druesne</span><span>English C2, French native</span></div>
-  </footer>
+  </main>
 
   <script src="js/site.js"></script>
   <script src="js/stage.js"></script>

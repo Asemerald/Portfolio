@@ -24,8 +24,13 @@
   const view = stage.querySelector(".stage-view");
   const layer = stage.querySelector(".glyphs");
   const floor = stage.querySelector(".floor");
-  const anchor = stage.querySelector(".stage-anchor");
   const scenes = [...stage.querySelectorAll(".scene")];
+  // "#work", "#about", "#contact": remember which scene each one points to.
+  const anchors = [...stage.querySelectorAll(".stage-anchor")].map((el) => {
+    let next = el.nextElementSibling;
+    while (!next.classList.contains("scene")) next = next.nextElementSibling;
+    return { el, index: scenes.indexOf(next) };
+  });
   const last = scenes.length - 1;
 
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
@@ -33,8 +38,8 @@
   const lerp = (a, b, t) => a + (b - a) * t;
 
   stage.classList.add("is-pinned");
-  // "#work" is a scroll position now, not an element in the flow.
-  stage.prepend(anchor);
+  // The anchors are scroll positions now, not elements in the flow.
+  anchors.forEach(({ el }) => stage.prepend(el));
 
   /* ---- Floor buttons --------------------------------------------------- */
   const buttons = scenes.map((scene, i) => {
@@ -47,10 +52,12 @@
   });
 
   /* ---- Measuring ------------------------------------------------------- */
-  let step = 0;      // scroll distance between two scenes, in px
-  let titles = [];   // per scene: list of { char, x, y, size, accent, flip }
+  let step = 0;      // scroll distance of one transition, in px
+  let starts = [];   // per scene: scroll distance at which it arrives
+  let extra = [];    // per scene: how much taller than the screen it is
+  let titles = [];   // per scene: list of { char, x, y, size, accent }
 
-  const topOf = (i) => stage.offsetTop - 72 + i * step;
+  const topOf = (i) => stage.offsetTop - 72 + starts[i];
 
   // A Range around a single character gives its exact box, kerning and line
   // wrapping included, without having to wrap each letter in the HTML.
@@ -61,13 +68,13 @@
     const range = document.createRange();
     const out = [];
     for (let node = walker.nextNode(); node; node = walker.nextNode()) {
-      const flip = !!node.parentElement.closest("[data-flip]");
+      const accent = !!node.parentElement.closest("[data-accent]");
       for (let i = 0; i < node.length; i++) {
         if (!node.data[i].trim()) continue;
         range.setStart(node, i);
         range.setEnd(node, i + 1);
         const r = range.getBoundingClientRect();
-        out.push({ char: node.data[i], x: r.left - origin.left, y: r.top - origin.top, size, flip });
+        out.push({ char: node.data[i], x: r.left - origin.left, y: r.top - origin.top, size, accent });
       }
     }
     return out;
@@ -77,8 +84,19 @@
     // Based on the view (sized in svh), not innerHeight: on phones the address
     // bar showing or hiding must not change the scroll distances.
     step = Math.round(view.offsetHeight * 0.95);
-    stage.style.height = `${view.offsetHeight + last * step}px`;
-    anchor.style.top = `${step}px`; // "#work" lands exactly on the first project
+
+    // A text scene that does not fit gets extra scroll to pan through it.
+    extra = scenes.map((s) => {
+      const pan = s.querySelector(".scene-pan");
+      return pan ? Math.max(0, pan.offsetHeight - pan.parentElement.clientHeight) : 0;
+    });
+    // BREACH also gets extra scroll: the distance over which its title flips.
+    extra[scenes.findIndex((s) => s.classList.contains("scene--breach"))] = Math.round(step * 0.5);
+    starts = [0];
+    for (let i = 1; i <= last; i++) starts[i] = starts[i - 1] + extra[i - 1] + step;
+
+    stage.style.height = `${view.offsetHeight + starts[last] + extra[last]}px`;
+    anchors.forEach(({ el, index }) => (el.style.top = `${starts[index]}px`));
     titles = scenes.map((s) => readLetters(s.querySelector("[data-title]")));
   }
 
@@ -114,7 +132,7 @@
   }
 
   /* ---- Morph between two titles ---------------------------------------- */
-  function morph(from, to, t, gravity) {
+  function morph(from, to, t, fromTurn, toTurn) {
     const n = to.length;
     const taken = new Set();
 
@@ -131,8 +149,8 @@
         x: lerp(a.x, b.x, local),
         y: lerp(a.y, b.y, local) + Math.sin(Math.PI * local) * 60, // arc
         size: lerp(a.size, b.size, local),
-        accent: !second && a.flip,
-        rotate: a.flip && !second ? 180 * (1 - gravity) : 0,
+        accent: !second && a.accent,
+        rotate: second ? toTurn(j) : fromTurn(src),
         squash: Math.max(0.04, Math.abs(Math.cos(Math.PI * local))),
       });
     });
@@ -143,45 +161,59 @@
       const local = clamp(t * 1.6 - (i % 5) * 0.08);
       draw({
         ...a,
-        accent: a.flip,
         y: a.y + local * local * innerHeight * 0.7,
-        rotate: (a.flip ? 180 * (1 - gravity) : 0) + local * (i % 2 ? 90 : -90),
+        rotate: fromTurn(i) + local * (i % 2 ? 90 : -90),
         opacity: clamp(1 - local * 1.6),
       });
     });
   }
 
+  /* ---- Gravity switch -------------------------------------------------- */
+  // The BREACH title turns upside down, like the gravity switch in the game.
+  // Two things drive it, and they add up:
+  //  - the scroll: once on BREACH, scrolling a bit more flips it before the
+  //    next project arrives (scrolling back flips it back);
+  //  - an Easter egg: clicking the title flips it too. "clicked" goes from
+  //    0 to 1 over time, and leaving BREACH sets its goal back to 0.
+  const egg = scenes.findIndex((s) => s.classList.contains("scene--breach"));
+  let clicked = 0, clickGoal = 0;
+  scenes[egg].querySelector("[data-title]").addEventListener("click", () => {
+    clickGoal = clickGoal ? 0 : 1;
+    wake();
+  });
+
+  // Rotation of letter n of title i. Each letter starts a little after the
+  // previous one, so the flip runs through the word like a wave. Scroll and
+  // click are half a turn each, so doing both brings the word back upright.
+  const wave = (amount, n) => smooth(clamp(amount * 2 - n * 0.2));
+  const turnOf = (i) => (n) => {
+    if (i !== egg) return 0;
+    const scrolled = clamp((scrollY - topOf(egg)) / extra[egg]);
+    return 180 * (wave(scrolled, n) + wave(clicked, n));
+  };
+
   /* ---- Render ---------------------------------------------------------- */
   let activeIndex = -1;
   function render(pos) {
     if (!titles.length) return; // scrolled before the fonts were measured
-    const k = Math.min(Math.floor(pos), last - 1);
-    const t = pos - k;
+    const k = Math.max(0, Math.min(Math.floor(pos), last - 1));
+    const t = clamp(pos - k);
     used = 0;
 
-    // Scene 0 has its own first beat: "network" hangs upside down and
-    // switches back upright before the title starts to morph.
-    const gravity = k === 0 ? smooth(clamp(t / 0.3)) : 1;
-    const m = k === 0 ? clamp((t - 0.3) / 0.7) : t;
-
-    if (m <= 0.001) {
-      titles[k].forEach((a, i) => {
-        // Letters turn one after the other, like a wave through the word.
-        const first = titles[k].findIndex((l) => l.flip);
-        const wave = a.flip ? smooth(clamp((gravity * 10 - (i - first)) / 3)) : 0;
-        draw({ ...a, accent: a.flip, rotate: a.flip ? 180 * (1 - wave) : 0 });
-      });
-    } else if (m >= 0.999) {
-      titles[k + 1].forEach((b) => draw(b));
+    if (t <= 0.001 || t >= 0.999) {
+      const i = t < 0.5 ? k : k + 1;
+      titles[i].forEach((a, n) => draw({ ...a, rotate: turnOf(i)(n) }));
     } else {
-      morph(titles[k], titles[k + 1], m, gravity);
+      morph(titles[k], titles[k + 1], t, turnOf(k), turnOf(k + 1));
     }
     for (let i = used; i < pool.length; i++) pool[i].style.visibility = "hidden";
 
     // Text and media: each scene is fully there at its integer position and
     // gone halfway to its neighbour.
     const active = Math.round(pos);
+    const y = scrollY - topOf(0);
     scenes.forEach((scene, i) => {
+      if (extra[i]) scene.style.setProperty("--pan", `${-clamp(y - starts[i], 0, extra[i])}px`);
       const o = smooth(clamp(1 - (Math.abs(pos - i) - 0.08) / 0.42));
       scene.style.setProperty("--o", o.toFixed(3));
       scene.style.setProperty("--dir", pos < i ? 1 : -1);
@@ -192,6 +224,7 @@
 
     if (active !== activeIndex) {
       activeIndex = active;
+      if (active !== egg) clickGoal = 0;
       scenes.forEach((scene, i) => {
         scene.classList.toggle("is-active", i === active);
         scene.inert = i !== active; // no tabbing into invisible scenes
@@ -207,9 +240,13 @@
   // Each step of scroll holds still for a moment at both ends, so a scene
   // can be read before the next transition starts.
   function readScroll() {
-    const raw = clamp((scrollY - topOf(0)) / step, 0, last);
-    const i = Math.floor(raw);
-    return i + clamp((raw - i - 0.12) / 0.76);
+    const y = scrollY - topOf(0);
+    let i = 0;
+    while (i < last && y >= starts[i + 1]) i++;
+    if (i === last) return last;
+    // First pan through the scene (extra), then move to the next one.
+    const raw = clamp((y - starts[i] - extra[i]) / step);
+    return i + clamp((raw - 0.12) / 0.76);
   }
 
   let shown = 0, target = 0, raf = 0, idle = 0, before = 0;
@@ -220,12 +257,16 @@
     before = now;
     shown += (target - shown) * (1 - Math.exp(-dt * 12));
     if (Math.abs(target - shown) < 0.001) shown = target;
+    // The click flip moves at a steady pace: 0.7 s from one side to the other.
+    const left = clickGoal - clicked;
+    clicked = clamp(clicked + Math.sign(left) * Math.min(dt / 0.7, Math.abs(left)));
     render(shown);
-    raf = shown === target ? 0 : requestAnimationFrame(tick);
+    raf = shown === target && clicked === clickGoal ? 0 : requestAnimationFrame(tick);
   }
   const wake = () => { if (!raf) { before = performance.now(); raf = requestAnimationFrame(tick); } };
 
   addEventListener("scroll", () => {
+    if (!titles.length) return;
     target = readScroll();
     wake();
     // If the visitor stops in the middle of a morph, finish it on screen
@@ -233,7 +274,7 @@
     clearTimeout(idle);
     idle = setTimeout(() => {
       const rest = Math.round(target);
-      if (rest > 0 || target > 0.3) { target = rest; wake(); }
+      target = rest; wake();
     }, 350);
   }, { passive: true });
 

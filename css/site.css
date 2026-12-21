@@ -146,12 +146,27 @@ p { margin: 0 0 1em; }
 .is-pinned.is-leaving .scene.is-active .scene-title { opacity: 1; }
 .is-pinned.is-leaving .glyphs { visibility: hidden; }
 
+/* Short laptop screens: cap the clip's width so its 16:9 height still fits,
+   and shrink the three-line contact title. */
+@media (min-width: 901px) {
+  .is-pinned .scene-media { width: 100%; max-width: calc((100svh - 236px - 14vh) * 16 / 9); }
+}
+.is-pinned .scene--contact .scene-title { font-size: min(8.5vw, 11vh, 7rem); }
+
+/* Text scenes (About to Contact). If one is taller than the screen, it pans
+   inside its own box while you keep scrolling (--pan, set by JS). */
+.scene-body--flow { display: block; }
+.is-pinned .scene-body--flow { overflow: hidden; }
+.is-pinned .scene-pan { translate: 0 var(--pan, 0); }
+
 /* Flying letters. JS sets the transform on the outer span, the inner one
    holds the gravity rotation (--r) and the entrance animation. */
 .is-pinned .glyphs { display: block; position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
 .glyph { position: absolute; top: 0; left: 0; transform-origin: 0 0; font-family: var(--font-display); font-size: 200px; font-weight: 900; font-stretch: 125%; line-height: normal; white-space: pre; }
 .glyph > span { display: inline-block; transform: rotate(var(--r, 0deg)); }
 .glyph.is-accent { color: var(--accent); }
+/* The BREACH title is clickable only on its own text, not the whole row. */
+.is-pinned .scene--breach .scene-title { width: fit-content; user-select: none; }
 .glyphs { opacity: 0; }
 .glyphs.is-ready { opacity: 1; }
 .glyphs.is-ready .glyph > span { animation: drop .7s var(--ease-bounce) backwards; animation-delay: calc(var(--i) * 28ms); }
@@ -160,7 +175,7 @@ p { margin: 0 0 1em; }
 /* The floor doubles as the progress bar: one button per scene, a blue line
    that fills while you move from one to the next. */
 .is-pinned .floor { display: flex; position: absolute; left: 0; right: 0; bottom: 0; height: 64px; border-top: 3px solid var(--ink); }
-.floor button { flex: 1; min-width: 0; position: relative; font: inherit; font-size: var(--t-sm); font-weight: 700; color: var(--mute); background: none; border: 0; cursor: pointer; padding: 0 .5rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.floor button { flex: 1 1 0; min-width: 0; position: relative; font: inherit; font-size: var(--t-sm); font-weight: 700; color: var(--mute); background: none; border: 0; cursor: pointer; padding: 0 .5rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .floor button::before { content: ""; position: absolute; left: 0; top: 0; height: 4px; width: calc(var(--fill, 0) * 100%); background: var(--accent); }
 .floor button[aria-current] { color: var(--ink); }
 .floor button:hover { background: var(--bg-2); }
@@ -172,25 +187,25 @@ p { margin: 0 0 1em; }
 .section-head p { color: var(--mute); max-width: 28em; margin: 0; }
 
 /* ---------- About & skills ---------------------------------------------- */
-.about { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 5rem); }
-.about .intro { font-size: var(--t-lead); line-height: 1.55; }
-.about .intro p:not(:first-child) { color: var(--mute); font-size: var(--t-base); }
-.skills { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+.scene--about .intro { font-size: var(--t-lead); line-height: 1.55; max-width: 36em; }
+.scene--about .intro p:not(:first-child) { color: var(--mute); font-size: var(--t-base); }
+.skills { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; }
 .skills h3 { font-family: var(--font-body); font-size: var(--t-base); font-weight: 500; color: var(--mute); margin-bottom: .75rem; letter-spacing: 0; }
 .skills ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .35rem; }
 
 /* Timeline: the background section really is a sequence, so years lead. */
-.timeline { list-style: none; margin: 4rem 0 0; padding: 0; }
+.timeline { list-style: none; margin: 0; padding: 0; }
 .timeline li { display: grid; grid-template-columns: 10rem 1fr; gap: 2rem; padding: 1.25rem 0; border-top: 1px solid var(--line); }
 .timeline .when { color: var(--mute); font-variant-numeric: tabular-nums; }
 .timeline .where { color: var(--mute); }
 
 /* ---------- Contact ----------------------------------------------------- */
-.contact h2 { font-size: var(--t-h1); line-height: .95; max-width: 12ch; }
-.contact .mail { display: inline-block; margin-top: 2rem; font-family: var(--font-display); font-size: clamp(1.5rem, 3.5vw, 2.5rem); text-decoration: none; border-bottom: 3px solid var(--accent); }
+.scene--contact .scene-title { max-width: 12ch; line-height: .95; }
+.mail { display: inline-block; font-family: var(--font-display); font-size: clamp(1.25rem, 3.5vw, 2.5rem); text-decoration: none; border-bottom: 3px solid var(--accent); overflow-wrap: anywhere; }
 .socials { display: flex; flex-wrap: wrap; gap: 1.5rem; margin-top: 2.5rem; }
 .socials a { color: var(--mute); text-decoration: none; }
 .socials a:hover { color: var(--ink); }
+.colophon { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem; margin: 2.5rem 0 0; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--mute); font-size: var(--t-sm); }
 .site-footer { padding-block: 2rem; color: var(--mute); font-size: var(--t-sm); border-top: 1px solid var(--line); }
 .site-footer .wrap { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
 
@@ -280,16 +295,18 @@ p { margin: 0 0 1em; }
   .is-pinned .systems { display: none; }
   .floor button { font-size: 0; padding: 0; }
   .floor button[aria-current] { flex: 6; font-size: var(--t-sm); }
-  .about, .case, .system { grid-template-columns: 1fr; }
+  .case, .system { grid-template-columns: 1fr; }
   .case > h2 { position: static; }
   .timeline li { grid-template-columns: 1fr; gap: .25rem; }
   .gallery { grid-template-columns: 1fr; }
+  .skills { grid-template-columns: repeat(2, 1fr); }
   .gallery--dense { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 560px) {
   .nav { gap: 1.1rem; font-size: var(--t-sm); }
   .brand { font-size: var(--t-sm); }
-  .skills { grid-template-columns: 1fr; }
+  .skills { grid-template-columns: repeat(2, 1fr); gap: 1.25rem 1rem; font-size: var(--t-sm); }
+  .skills h3 { font-size: var(--t-sm); }
 }
 
 /* ---------- Reduced motion --------------------------------------------- */
