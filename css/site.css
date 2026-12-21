@@ -270,6 +270,12 @@ p { margin: 0 0 1em; }
 .system--text { grid-template-columns: 1fr; }
 
 .gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+.gallery--dense { grid-template-columns: repeat(3, 1fr); gap: 1rem; }
+.case-body .gallery { margin-top: 1.5rem; }
+.project-logo img { height: clamp(3.5rem, 8vw, 7rem); width: auto; }
+/* An odd last item in a two-column gallery takes the full row. */
+.gallery:not(.gallery--dense) > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+.credits { color: var(--mute); font-size: var(--t-sm); padding-block: 2rem; border-top: 1px solid var(--line); margin: 0; }
 
 .next-project { display: block; padding-block: clamp(3rem, 10vh, 6rem); border-top: 1px solid var(--line); text-decoration: none; }
 .next-project span { color: var(--mute); }
@@ -299,6 +305,7 @@ p { margin: 0 0 1em; }
   .section-head { flex-direction: column; align-items: start; }
   .timeline li { grid-template-columns: 1fr; gap: .25rem; }
   .gallery { grid-template-columns: 1fr; }
+  .gallery--dense { grid-template-columns: repeat(2, 1fr); }
   .hover-preview { display: none; }
 }
 @media (max-width: 560px) {

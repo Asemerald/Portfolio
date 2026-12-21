@@ -74,10 +74,23 @@ if (header) {
 /* Fill a slot by setting ONE of these attributes on <figure class="media">:
      data-youtube="VIDEO_ID"           -> click-to-load YouTube embed
      data-video="assets/media/x.mp4"   -> local video (data-poster optional)
+                                          add data-autoplay for a muted loop
+                                          that plays only while on screen
      data-image="assets/media/x.jpg"   -> still image
    With none set, the slot shows its data-label as a placeholder.
    The YouTube iframe is only created on click: the page stays light and no
    third-party request is made until the visitor asks for the video. */
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* Plays a looping clip while at least half of it is visible, pauses it
+   otherwise, so only the clips the visitor is looking at use the CPU. */
+const autoplayClips = new IntersectionObserver((entries) => {
+  for (const { target, isIntersecting } of entries) {
+    if (isIntersecting) target.play().catch(() => {}); // autoplay can be refused, the poster stays
+    else target.pause();
+  }
+}, { threshold: 0.5 });
+
 const PLAY_ICON = '<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>';
 
 document.querySelectorAll(".media").forEach((fig) => {
@@ -94,7 +107,16 @@ document.querySelectorAll(".media").forEach((fig) => {
         title="${title}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
     });
   } else if (video) {
-    frame.innerHTML = `<video src="${video}" ${poster ? `poster="${poster}"` : ""} controls playsinline preload="metadata"></video>`;
+    const posterAttr = poster ? `poster="${poster}"` : "";
+    if ("autoplay" in fig.dataset && !reduceMotion) {
+      // Muted loop with no controls: it reads like a living screenshot.
+      // preload="none" + the observer below means a clip costs no bandwidth
+      // until it scrolls into view.
+      frame.innerHTML = `<video src="${video}" ${posterAttr} muted loop playsinline preload="none" aria-label="${title}"></video>`;
+      autoplayClips.observe(frame.querySelector("video"));
+    } else {
+      frame.innerHTML = `<video src="${video}" ${posterAttr} controls playsinline preload="metadata"></video>`;
+    }
   } else if (image) {
     frame.innerHTML = `<img src="${image}" alt="${title}" loading="lazy">`;
   } else {
@@ -107,7 +129,6 @@ document.querySelectorAll(".media").forEach((fig) => {
    towards the cursor each frame, which gives the slight trailing motion. */
 const list = document.querySelector(".projects");
 const canHover = matchMedia("(hover: hover) and (pointer: fine)").matches;
-const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 if (list && canHover && !reduceMotion) {
   const preview = document.createElement("div");
