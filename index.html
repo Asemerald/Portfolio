@@ -8,7 +8,7 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
@@ -27,36 +27,37 @@
 
   <main id="main">
     <!-- Hero ------------------------------------------------------------>
-    <section class="hero">
-      <div class="wrap">
-        <div>
-          <h1>
-            <span class="line"><span>Gameplay &amp;</span></span>
-            <span class="line"><span>network</span></span>
-            <span class="line"><span>programmer</span></span>
-          </h1>
-          <p class="lead">I make sure what players see on their screen is what the server decided. Lead game programmer on BREACH, a competitive online FPS in Unreal Engine&nbsp;5.</p>
-          <div class="actions">
-            <a class="btn btn--primary" href="#work">See my work</a>
-            <a class="btn" href="#contact">Get in touch</a>
-          </div>
-          <p class="availability">Available from June 2027</p>
-        </div>
+    <section class="hero" data-gravity>
+      <div class="wrap hero-stage">
+        <h1 class="gravity-title">
+          <span class="line"><span>Gameplay</span></span>
+          <span class="line"><span>&amp; <span class="flip" data-flip>network</span></span></span>
+          <span class="line"><span>programmer</span></span>
+        </h1>
+        <span class="side" aria-hidden="true">BREACH / UE5</span>
 
-        <figure class="netsim" data-netsim>
-          <canvas role="img" aria-label="Animated diagram: a client predicts its movement immediately, the server applies the inputs after a delay and sometimes corrects the client."></canvas>
-          <figcaption>
-            <div class="netsim-controls">
-              <label>Round trip
-                <input type="range" min="20" max="300" step="10" value="120" aria-label="Simulated round trip latency">
-                <output>120 ms</output>
-              </label>
-              <span class="legend"><span class="is-client">Predicted</span><span class="is-server">Authoritative</span></span>
+        <div class="hero-foot">
+          <div>
+            <p class="lead">I make sure what players see on their screen is what the server decided. Lead game programmer on BREACH, a competitive online FPS in Unreal Engine&nbsp;5.</p>
+            <div class="actions">
+              <a class="btn btn--primary" href="#work">See my work</a>
+              <a class="btn" href="#contact">Get in touch</a>
             </div>
-            <p class="netsim-note">Live simulation of client prediction and server reconciliation. Drag the latency and watch the correction grow.</p>
-          </figcaption>
-        </figure>
+          </div>
+          <div>
+            <p class="availability">Available from June 2027</p>
+            <p class="scroll-cue" aria-hidden="true">Scroll to switch gravity</p>
+          </div>
+        </div>
       </div>
+
+      <nav class="floor" aria-label="Key projects">
+        <ul class="wrap">
+          <li><a href="projects/breach.html"><b>BREACH</b>Lead game programmer, UE5</a></li>
+          <li><a href="projects/go-kaboom.html"><b>Go Kaboom!</b>Released on Steam</a></li>
+          <li><a href="projects/out-of-stock.html"><b>Out of Stock!</b>Two awards, Tencent Awards 2025</a></li>
+        </ul>
+      </nav>
     </section>
 
     <!-- Work ------------------------------------------------------------>
@@ -121,6 +122,30 @@
             </a>
           </li>
         </ul>
+      </div>
+    </section>
+
+    <!-- Netcode ----------------------------------------------------------->
+    <section class="section" id="netcode">
+      <div class="wrap netcode">
+        <div>
+          <h2>What I do every tick</h2>
+          <p>In a server-authoritative shooter, the client moves the player the moment a key is pressed, the server applies the same input a few milliseconds later and has the final word. When the two disagree, the client corrects itself without the player noticing.</p>
+          <p>This is a live, simplified version of that loop. Raise the latency and watch the gap and the corrections grow.</p>
+        </div>
+        <figure class="netsim" data-netsim>
+          <canvas role="img" aria-label="Animated diagram: a client predicts its movement immediately, the server applies the inputs after a delay and sometimes corrects the client."></canvas>
+          <figcaption>
+            <div class="netsim-controls">
+              <label>Round trip
+                <input type="range" min="20" max="300" step="10" value="120" aria-label="Simulated round trip latency">
+                <output>120 ms</output>
+              </label>
+              <span class="legend"><span class="is-client">Predicted</span><span class="is-server">Authoritative</span></span>
+            </div>
+            <p class="netsim-note">Simulation running in your browser. No numbers here are measured from a real game.</p>
+          </figcaption>
+        </figure>
       </div>
     </section>
 

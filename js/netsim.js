@@ -36,7 +36,7 @@
     line:   css.getPropertyValue("--line").trim(),
     mute:   css.getPropertyValue("--mute").trim(),
     ink:    css.getPropertyValue("--ink").trim(),
-    panel:  css.getPropertyValue("--bg-2").trim(),
+    panel:  css.getPropertyValue("--bg").trim(),
   };
 
   /* ---- Simulation parameters ------------------------------------------ */

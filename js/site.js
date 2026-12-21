@@ -14,6 +14,54 @@ document.documentElement.classList.add("js");
   requestAnimationFrame(() => document.documentElement.classList.add("is-loaded"));
 });
 
+/* ---- Gravity switch (home hero) --------------------------------------- */
+/* 1. Split the flipped word into letters. The outer span (.ch) is moved by
+      the load animation, the inner one (.r) by the gravity switch, so the
+      two transforms never overwrite each other. --i is the letter index,
+      used by CSS to stagger the landing.
+   2. On scroll, compute how far gravity has switched back (0 to 1) and
+      turn each letter from 180° to 0°, one slightly after the other, like
+      a wave running through the word. --g on the hero drives the side text. */
+const gravity = document.querySelector("[data-gravity]");
+const flip = gravity?.querySelector("[data-flip]");
+if (flip) {
+  const word = flip.textContent;
+  flip.setAttribute("aria-label", word); // screen readers read the word, not letters
+  flip.innerHTML = [...word]
+    .map((c, i) => `<span class="ch" aria-hidden="true" style="--i:${i}"><span class="r">${c}</span></span>`)
+    .join("");
+  const letters = [...flip.querySelectorAll(".r")];
+
+  if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const clamp01 = (v) => Math.min(1, Math.max(0, v));
+    // Smoothstep: each letter eases in and out, like a physical switch.
+    const smooth = (t) => t * t * (3 - 2 * t);
+    const SPREAD = 3; // how many letters are turning at the same time
+
+    let ticking = false;
+    const update = () => {
+      // The flip finishes within the first few hundred pixels of scroll,
+      // while the word is still in view.
+      const range = Math.min(280, gravity.offsetHeight * 0.35);
+      const g = clamp01(window.scrollY / range);
+      gravity.style.setProperty("--g", g.toFixed(3));
+
+      // Spread the global progress over the letters: letter i starts when
+      // g has covered i / (n + SPREAD) of the range.
+      const span = letters.length + SPREAD;
+      letters.forEach((el, i) => {
+        const local = smooth(clamp01((g * span - i) / SPREAD));
+        el.style.setProperty("--r", `${(180 * (1 - local)).toFixed(1)}deg`);
+      });
+      ticking = false;
+    };
+    window.addEventListener("scroll", () => {
+      if (!ticking) { ticking = true; requestAnimationFrame(update); }
+    }, { passive: true });
+    update();
+  }
+}
+
 /* ---- Header ----------------------------------------------------------- */
 const header = document.querySelector(".site-header");
 if (header) {
