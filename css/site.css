@@ -97,97 +97,79 @@ p { margin: 0 0 1em; }
 .btn--primary { background: var(--ink); color: var(--bg); }
 .btn--primary:hover { background: var(--accent); border-color: var(--accent); }
 
-/* ---------- Hero -------------------------------------------------------- */
-/* The hero is a small level: a giant title hanging under the header, a
-   "floor" line at the bottom with the key projects standing on it.
-   --g is the gravity value written by JS on scroll: 0 at the top of the
-   page (the word "network" hangs upside down), 1 once the visitor has
-   scrolled through the hero (it has flipped back upright). */
-.hero { position: relative; min-height: calc(100svh - 72px); display: flex; flex-direction: column; overflow: hidden; --g: 0; }
-.hero-stage { flex: 1; position: relative; padding-block: clamp(2rem, 6vh, 4rem) 2.5rem; display: flex; flex-direction: column; justify-content: space-between; gap: 2.5rem; }
-.gravity-title { font-size: clamp(2rem, 10.5vw, 9.5rem); font-weight: 900; font-stretch: 125%; line-height: .86; letter-spacing: -0.035em; }
-.gravity-title .line { display: block; overflow: hidden; padding-bottom: .14em; margin-bottom: -.14em; }
-.gravity-title .line > span { display: block; }
-.flip { display: inline-block; color: var(--accent); }
-.flip .ch { display: inline-block; }
-/* Each letter turns around its own centre, so the word never leaves its
-   line. --r is written per letter by JS, starting upside down. */
-.flip .r { display: inline-block; transform: rotate(var(--r, 180deg)); }
-.side {
-  position: absolute; right: 0; top: clamp(2rem, 6vh, 4rem);
-  writing-mode: vertical-rl;
-  font-size: clamp(3rem, 6vw, 5.5rem); font-weight: 800; font-stretch: 62%; line-height: 1;
-  color: var(--line);
-  transform: translateY(calc(var(--g) * 40%));
-}
-.hero-foot { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 2rem; }
-.hero .lead { font-size: var(--t-lead); color: var(--mute); max-width: 32em; margin: 0; }
-.hero .actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.5rem; }
+/* ---------- Stage (home) ------------------------------------------------ */
+/* Static layout first: scenes stacked like normal sections. This is what
+   visitors get without JavaScript, with reduced motion or on a very short
+   screen. js/stage.js adds .is-pinned to switch to the animated version. */
+.stage { position: relative; }
+.stage-anchor { display: block; scroll-margin-top: 72px; }
+.is-pinned .stage-anchor { position: absolute; top: 0; }
+.stage:not(.is-pinned) .scroll-cue { display: none; }
+.scene { width: 100%; max-width: var(--max); margin-inline: auto; padding: clamp(3rem, 8vh, 5rem) var(--gutter); }
+.scene + .scene { border-top: 1px solid var(--line); }
+.scene-title { font-size: clamp(2.25rem, 8.5vw, 7.5rem); font-weight: 900; font-stretch: 125%; line-height: .9; letter-spacing: -0.035em; }
+.intro-title { font-size: clamp(2rem, 10.5vw, 9.5rem); line-height: .86; }
+.intro-title .line { display: block; }
+.scene-body { display: grid; grid-template-columns: 1fr 1.3fr; gap: clamp(2rem, 4vw, 4rem); align-items: center; margin-top: 2.5rem; }
+.scene--intro .scene-body { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; }
+.scene .lead { font-size: var(--t-lead); color: var(--mute); max-width: 32em; margin: 0; }
+.scene .actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.5rem; }
+.scene .role { color: var(--accent); margin-bottom: 1rem; }
+.scene .scene-text > p { max-width: 32em; }
+.scene-media { display: block; text-decoration: none; }
 .availability { font-size: var(--t-sm); color: var(--mute); display: flex; align-items: center; gap: .6rem; margin: 0; }
 .availability::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 25%, transparent); }
 .scroll-cue { font-size: var(--t-sm); color: var(--mute); margin: 0; }
+.systems { list-style: none; padding: 0; margin: 1.25rem 0 1.75rem; display: grid; gap: .4rem; }
+.systems li { padding-left: 1.25rem; position: relative; }
+.systems li::before { content: ""; position: absolute; left: 0; top: .7em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+.link-arrow { display: inline-flex; gap: .5rem; align-items: center; font-weight: 500; border-bottom: 2px solid var(--accent); padding-bottom: 2px; text-decoration: none; }
+.glyphs, .floor { display: none; }
 
-.floor { border-top: 3px solid var(--ink); }
-.floor ul { list-style: none; margin: 0 auto; padding-block: 0; display: grid; grid-template-columns: repeat(3, 1fr); }
-.floor li + li { border-left: 1px solid var(--line); }
-.floor a { display: block; padding: 1.1rem 1.5rem 1.4rem; text-decoration: none; color: var(--mute); font-size: var(--t-sm); transition: background .2s; }
-.floor li:first-child a { padding-left: 0; }
-.floor a:hover { background: var(--bg-2); }
-.floor b { display: block; color: var(--ink); font-size: 1.5rem; font-weight: 800; font-stretch: 115%; line-height: 1.2; }
+/* Pinned version. The section is N screens tall (height set by JS), the
+   view inside it is sticky: the page scrolls, the picture stays put. */
+.stage.is-pinned .stage-view { position: sticky; top: 72px; height: calc(100svh - 72px); overflow: hidden; }
+.is-pinned .scene { position: absolute; inset: 0 0 64px; margin-inline: auto; display: flex; flex-direction: column; padding-block: clamp(1.25rem, 4vh, 3.5rem) clamp(1rem, 3vh, 2.5rem); border: 0; pointer-events: none; visibility: hidden; }
+.is-pinned .scene.is-live { visibility: visible; }
+.is-pinned .scene.is-active { pointer-events: auto; }
+.is-pinned .scene-title { font-size: min(8.5vw, 14vh, 7.5rem); opacity: 0; }
+.is-pinned .intro-title { font-size: min(10.5vw, 17vh, 9.5rem); }
+.is-pinned .scene-body { flex: 1; min-height: 0; margin-top: clamp(1rem, 3vh, 2.5rem); }
+.is-pinned .scene--intro .scene-body { align-content: end; }
+/* --o is the scene's presence, 0 to 1, written by JS each frame. */
+.is-pinned .scene-body > * { opacity: var(--o); }
+.is-pinned .scene-text, .is-pinned .scene--intro .scene-body > * { transform: translateY(calc((1 - var(--o)) * var(--dir) * 48px)); }
+/* The media is revealed by a wipe that rises from the floor. */
+.is-pinned .scene-media { clip-path: inset(calc((1 - var(--o)) * 100%) 0 0 0); }
+/* While leaving for a project page, show the real heading so the browser's
+   view transition has something to morph. */
+.is-pinned.is-leaving .scene.is-active .scene-title { opacity: 1; }
+.is-pinned.is-leaving .glyphs { visibility: hidden; }
 
-/* Load sequence, the one orchestrated moment: the title lines rise out of
-   their masks, then the letters of "network" drop onto the ceiling one by
-   one, pulled by the inverted gravity, with a small bounce. */
-.js .gravity-title .line > span { transform: translateY(105%); }
-.js .flip .ch { transform: translateY(80%); opacity: 0; }
-.js .hero-foot, .js .floor, .js .side { opacity: 0; }
-.is-loaded .gravity-title .line > span { transform: none; transition: transform .9s var(--ease-out); }
-.is-loaded .gravity-title .line:nth-child(2) > span { transition-delay: .08s; }
-.is-loaded .gravity-title .line:nth-child(3) > span { transition-delay: .16s; }
-.is-loaded .flip .ch { transform: none; opacity: 1; transition: transform .7s var(--ease-bounce), opacity .2s; transition-delay: calc(.55s + var(--i) * 45ms); }
-.is-loaded .hero-foot, .is-loaded .floor, .is-loaded .side { opacity: 1; transition: opacity .8s 1s; }
+/* Flying letters. JS sets the transform on the outer span, the inner one
+   holds the gravity rotation (--r) and the entrance animation. */
+.is-pinned .glyphs { display: block; position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.glyph { position: absolute; top: 0; left: 0; transform-origin: 0 0; font-family: var(--font-display); font-size: 200px; font-weight: 900; font-stretch: 125%; line-height: normal; white-space: pre; }
+.glyph > span { display: inline-block; transform: rotate(var(--r, 0deg)); }
+.glyph.is-accent { color: var(--accent); }
+.glyphs { opacity: 0; }
+.glyphs.is-ready { opacity: 1; }
+.glyphs.is-ready .glyph > span { animation: drop .7s var(--ease-bounce) backwards; animation-delay: calc(var(--i) * 28ms); }
+@keyframes drop { from { opacity: 0; translate: 0 -40%; } }
+
+/* The floor doubles as the progress bar: one button per scene, a blue line
+   that fills while you move from one to the next. */
+.is-pinned .floor { display: flex; position: absolute; left: 0; right: 0; bottom: 0; height: 64px; border-top: 3px solid var(--ink); }
+.floor button { flex: 1; min-width: 0; position: relative; font: inherit; font-size: var(--t-sm); font-weight: 700; color: var(--mute); background: none; border: 0; cursor: pointer; padding: 0 .5rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.floor button::before { content: ""; position: absolute; left: 0; top: 0; height: 4px; width: calc(var(--fill, 0) * 100%); background: var(--accent); }
+.floor button[aria-current] { color: var(--ink); }
+.floor button:hover { background: var(--bg-2); }
 
 /* ---------- Sections ---------------------------------------------------- */
 .section { padding-block: clamp(4rem, 10vh, 7rem); border-top: 1px solid var(--line); }
 .section-head { display: flex; justify-content: space-between; align-items: end; gap: 2rem; margin-bottom: 3rem; }
 .section-head h2 { font-size: var(--t-h2); }
 .section-head p { color: var(--mute); max-width: 28em; margin: 0; }
-
-/* ---------- Featured project (BREACH) ----------------------------------- */
-.feature { display: grid; grid-template-columns: 1.3fr 1fr; gap: clamp(2rem, 4vw, 4rem); align-items: center; text-decoration: none; }
-.feature-media { position: relative; border-radius: var(--radius); overflow: hidden; }
-.feature-body h3 { font-size: clamp(2.5rem, 5vw, 4rem); }
-.feature-body .role { color: var(--accent); margin: .5rem 0 1.25rem; }
-.feature-body p { color: var(--mute); }
-.systems { list-style: none; padding: 0; margin: 1.5rem 0 2rem; display: grid; gap: .5rem; }
-.systems li { padding-left: 1.25rem; position: relative; }
-.systems li::before { content: ""; position: absolute; left: 0; top: .7em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
-.link-arrow { display: inline-flex; gap: .5rem; align-items: center; font-weight: 500; border-bottom: 2px solid var(--accent); padding-bottom: 2px; }
-
-/* ---------- Project list ------------------------------------------------ */
-.projects { list-style: none; margin: 4rem 0 0; padding: 0; border-top: 1px solid var(--line); }
-.projects li { border-bottom: 1px solid var(--line); }
-.project-row {
-  display: grid; grid-template-columns: 1.2fr 1fr .6fr auto; gap: 2rem; align-items: baseline;
-  padding: 1.75rem 0; text-decoration: none;
-  transition: padding .35s var(--ease-out);
-}
-.project-row h3 { font-size: clamp(1.75rem, 3.2vw, 2.5rem); }
-.project-row .meta, .project-row .engine { color: var(--mute); }
-.project-row .go { color: var(--mute); transition: color .2s, transform .35s var(--ease-out); }
-.project-row:hover, .project-row:focus-visible { padding-left: 1rem; }
-.project-row:hover .go, .project-row:focus-visible .go { color: var(--accent); transform: translateX(4px); }
-
-/* Floating preview that follows the cursor over the project list. It reads
-   the hovered row's data-preview (image) and data-preview-video (clip). */
-.hover-preview {
-  position: fixed; top: 0; left: 0; z-index: 30; pointer-events: none;
-  width: 320px; aspect-ratio: 16 / 9; border-radius: var(--radius); overflow: hidden;
-  background: var(--bg-2); opacity: 0; transform: translate(-50%, -50%) scale(.9);
-  transition: opacity .25s, transform .35s var(--ease-out);
-}
-.hover-preview.is-visible { opacity: 1; transform: translate(-50%, -50%) scale(1); }
-.hover-preview img, .hover-preview video { width: 100%; height: 100%; object-fit: cover; }
 
 /* ---------- About & skills ---------------------------------------------- */
 .about { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 5rem); }
@@ -292,21 +274,17 @@ p { margin: 0 0 1em; }
 
 /* ---------- Responsive -------------------------------------------------- */
 @media (max-width: 900px) {
-  .feature, .about, .case, .system { grid-template-columns: 1fr; }
-  .side { display: none; }
-  .floor ul { grid-template-columns: 1fr; }
-  .floor li + li { border-left: 0; border-top: 1px solid var(--line); }
-  .floor li a { padding-left: 0; }
+  .scene-body { grid-template-columns: 1fr; }
+  .is-pinned .scene:not(.scene--intro) .scene-body { display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch; gap: 1rem; }
+  .is-pinned .scene-media { order: -1; }
+  .is-pinned .systems { display: none; }
+  .floor button { font-size: 0; padding: 0; }
+  .floor button[aria-current] { flex: 6; font-size: var(--t-sm); }
+  .about, .case, .system { grid-template-columns: 1fr; }
   .case > h2 { position: static; }
-  .project-row { grid-template-columns: 1fr auto; gap: .25rem 1rem; }
-  .project-row .meta { grid-column: 1; grid-row: 2; }
-  .project-row .engine { display: none; }
-  .project-row .go { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
-  .section-head { flex-direction: column; align-items: start; }
   .timeline li { grid-template-columns: 1fr; gap: .25rem; }
   .gallery { grid-template-columns: 1fr; }
   .gallery--dense { grid-template-columns: repeat(2, 1fr); }
-  .hover-preview { display: none; }
 }
 @media (max-width: 560px) {
   .nav { gap: 1.1rem; font-size: var(--t-sm); }
@@ -319,6 +297,4 @@ p { margin: 0 0 1em; }
   @view-transition { navigation: none; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: 0s !important; transition-delay: 0s !important; animation-duration: 0s !important; }
-  .js .gravity-title .line > span, .js .flip .ch { transform: none; opacity: 1; }
-  .js .hero-foot, .js .floor, .js .side { opacity: 1; }
 }

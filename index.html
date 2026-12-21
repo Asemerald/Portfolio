@@ -26,102 +26,142 @@
   </header>
 
   <main id="main">
-    <!-- Hero ------------------------------------------------------------>
-    <section class="hero" data-gravity>
-      <div class="wrap hero-stage">
-        <h1 class="gravity-title">
-          <span class="line"><span>Gameplay</span></span>
-          <span class="line"><span>&amp; <span class="flip" data-flip>network</span></span></span>
-          <span class="line"><span>programmer</span></span>
-        </h1>
-        <span class="side" aria-hidden="true">BREACH / UE5</span>
-
-        <div class="hero-foot">
-          <div>
-            <p class="lead">I make sure what players see on their screen is what the server decided. Lead game programmer on BREACH, a competitive online FPS in Unreal Engine&nbsp;5.</p>
-            <div class="actions">
-              <a class="btn btn--primary" href="#work">See my work</a>
-              <a class="btn" href="#contact">Get in touch</a>
+    <!-- Stage ------------------------------------------------------------
+         One pinned screen that plays through every project as you scroll.
+         Without JavaScript or with reduced motion, the scenes simply stack.
+         See js/stage.js for how it works. -->
+    <section class="stage" data-stage>
+      <div class="stage-view">
+        <article class="scene scene--intro" data-scene="Intro">
+          <h1 class="scene-title intro-title" data-title>
+            <span class="line">Gameplay</span>
+            <span class="line">&amp; <span data-flip>network</span></span>
+            <span class="line">programmer</span>
+          </h1>
+          <div class="scene-body">
+            <div>
+              <p class="lead">I make sure what players see on their screen is what the server decided. Lead game programmer on BREACH, a competitive online FPS in Unreal Engine&nbsp;5.</p>
+              <div class="actions">
+                <a class="btn btn--primary" href="#work">See my work</a>
+                <a class="btn" href="#contact">Get in touch</a>
+              </div>
+            </div>
+            <div>
+              <p class="availability">Available from June 2027</p>
+              <p class="scroll-cue" aria-hidden="true">Scroll to play</p>
             </div>
           </div>
-          <div>
-            <p class="availability">Available from June 2027</p>
-            <p class="scroll-cue" aria-hidden="true">Scroll to switch gravity</p>
-          </div>
-        </div>
-      </div>
+        </article>
 
-      <nav class="floor" aria-label="Key projects">
-        <ul class="wrap">
-          <li><a href="projects/breach.html"><b>BREACH</b>Lead game programmer, UE5</a></li>
-          <li><a href="projects/go-kaboom.html"><b>Go Kaboom!</b>Released on Steam</a></li>
-          <li><a href="projects/out-of-stock.html"><b>Out of Stock!</b>Two awards, Tencent Awards 2025</a></li>
-        </ul>
-      </nav>
-    </section>
+        <span class="stage-anchor" id="work"></span>
 
-    <!-- Work ------------------------------------------------------------>
-    <section class="section" id="work">
-      <div class="wrap">
-        <div class="section-head">
-          <h2>Selected work</h2>
-          <p>Each project has its own page with videos and a breakdown of the systems I built.</p>
-        </div>
-
-        <a class="feature" href="projects/breach.html">
-          <!-- Fill one of data-youtube / data-video / data-image to replace the placeholder -->
-          <figure class="media feature-media" data-label="BREACH gameplay" data-video="assets/media/breach/hero-loop.mp4" data-poster="assets/media/breach/poster-hero.jpg" data-autoplay>
-            <div class="media-frame"></div>
-          </figure>
-          <div class="feature-body">
-            <h3 class="vt-breach">BREACH</h3>
-            <p class="role">Lead game programmer, Unreal Engine 5</p>
-            <p>A competitive online FPS. I own the movement, the gadgets and the tools designers use to tune them, all replicated and server-authoritative.</p>
-            <ul class="systems">
+        <article class="scene" data-scene="BREACH">
+          <h2 class="scene-title vt-breach" data-title>BREACH</h2>
+          <div class="scene-body">
+            <div class="scene-text">
+              <p class="role">Lead game programmer, Unreal Engine 5</p>
+              <p>A competitive online FPS. I own the movement, the gadgets and the tools designers use to tune them, all replicated and server-authoritative.</p>
+              <ul class="systems">
               <li>Custom CMC state machine: momentum, vault, gravity switch</li>
               <li>Client prediction with saved moves, server validation</li>
               <li>Server-authoritative gadgets and designer telemetry</li>
               <li>Dedicated server, EOS engine patch, Horde and UGS CI</li>
-            </ul>
-            <span class="link-arrow">Read the breakdown</span>
+              </ul>
+              <a class="link-arrow" href="projects/breach.html">Read the breakdown</a>
+            </div>
+            <a class="scene-media" href="projects/breach.html" tabindex="-1" aria-hidden="true">
+              <figure class="media" data-label="BREACH gameplay" data-video="assets/media/breach/hero-loop.mp4" data-poster="assets/media/breach/poster-hero.jpg" data-autoplay>
+                <div class="media-frame"></div>
+              </figure>
+            </a>
           </div>
-        </a>
+        </article>
+        <article class="scene" data-scene="Out of Stock!">
+          <h2 class="scene-title vt-outofstock" data-title>Out of Stock!</h2>
+          <div class="scene-body">
+            <div class="scene-text">
+              <p class="role">Network programmer, Unity</p>
+              <p>A multiplayer game that won two awards at the Tencent Awards 2025.</p>
+              <ul class="systems">
+              <li>Replicated movement and interactables</li>
+              <li>FMOD sound integration</li>
+              <li>Steamworks API and Discord SDK</li>
+              </ul>
+              <a class="link-arrow" href="projects/out-of-stock.html">Read the breakdown</a>
+            </div>
+            <a class="scene-media" href="projects/out-of-stock.html" tabindex="-1" aria-hidden="true">
+              <!-- Fill data-youtube, data-video or data-image to replace the placeholder -->
+              <figure class="media" data-label="Out of Stock! gameplay" data-youtube="" data-video="" data-image="">
+                <div class="media-frame"></div>
+              </figure>
+            </a>
+          </div>
+        </article>
+        <article class="scene" data-scene="Override">
+          <h2 class="scene-title vt-override" data-title>Override</h2>
+          <div class="scene-body">
+            <div class="scene-text">
+              <p class="role">Network and performance optimization, Unreal Engine</p>
+              <p>Network and GPU performance audits, then the optimizations.</p>
+              <ul class="systems">
+              <li>Network audit</li>
+              <li>GPU audit</li>
+              <li>Reports across hardware configurations</li>
+              </ul>
+              <a class="link-arrow" href="projects/override.html">Read the breakdown</a>
+            </div>
+            <a class="scene-media" href="projects/override.html" tabindex="-1" aria-hidden="true">
+              <!-- Fill data-youtube, data-video or data-image to replace the placeholder -->
+              <figure class="media" data-label="Override gameplay" data-youtube="" data-video="" data-image="">
+                <div class="media-frame"></div>
+              </figure>
+            </a>
+          </div>
+        </article>
+        <article class="scene" data-scene="Go Kaboom!">
+          <h2 class="scene-title vt-gokaboom" data-title>Go Kaboom!</h2>
+          <div class="scene-body">
+            <div class="scene-text">
+              <p class="role">Game programmer, Unity</p>
+              <p>Released on Steam, with a modding pipeline open to the community.</p>
+              <ul class="systems">
+              <li>Modding architecture</li>
+              <li>CI/CD from version control to Steam</li>
+              <li>Steamworks integration</li>
+              </ul>
+              <a class="link-arrow" href="projects/go-kaboom.html">Read the breakdown</a>
+            </div>
+            <a class="scene-media" href="projects/go-kaboom.html" tabindex="-1" aria-hidden="true">
+              <!-- Fill data-youtube, data-video or data-image to replace the placeholder -->
+              <figure class="media" data-label="Go Kaboom! gameplay" data-youtube="" data-video="" data-image="">
+                <div class="media-frame"></div>
+              </figure>
+            </a>
+          </div>
+        </article>
+        <article class="scene" data-scene="Crownicles">
+          <h2 class="scene-title vt-crownicles" data-title>Crownicles</h2>
+          <div class="scene-body">
+            <div class="scene-text">
+              <p class="role">Open source contributor, Node.js</p>
+              <p>An RPG Discord bot with more than 23,000 players.</p>
+              <ul class="systems">
+              <li>Inventory and pet features</li>
+              <li>QA and code review through GitHub</li>
+              </ul>
+              <a class="link-arrow" href="projects/crownicles.html">Read the breakdown</a>
+            </div>
+            <a class="scene-media" href="projects/crownicles.html" tabindex="-1" aria-hidden="true">
+              <!-- Fill data-youtube, data-video or data-image to replace the placeholder -->
+              <figure class="media" data-label="Crownicles screenshot" data-youtube="" data-video="" data-image="">
+                <div class="media-frame"></div>
+              </figure>
+            </a>
+          </div>
+        </article>
 
-        <!-- data-preview / data-preview-video feed the floating hover preview -->
-        <ul class="projects">
-          <li>
-            <a class="project-row" href="projects/out-of-stock.html" data-preview="" data-preview-video="">
-              <h3 class="vt-outofstock">Out of Stock!</h3>
-              <span class="meta">Network programmer, two awards at the Tencent Awards 2025</span>
-              <span class="engine">Unity</span>
-              <span class="go" aria-hidden="true">View</span>
-            </a>
-          </li>
-          <li>
-            <a class="project-row" href="projects/override.html" data-preview="" data-preview-video="">
-              <h3 class="vt-override">Override</h3>
-              <span class="meta">Network and GPU performance optimization</span>
-              <span class="engine">Unreal Engine</span>
-              <span class="go" aria-hidden="true">View</span>
-            </a>
-          </li>
-          <li>
-            <a class="project-row" href="projects/go-kaboom.html" data-preview="" data-preview-video="">
-              <h3 class="vt-gokaboom">Go Kaboom!</h3>
-              <span class="meta">Game programmer, released on Steam, modding pipeline</span>
-              <span class="engine">Unity</span>
-              <span class="go" aria-hidden="true">View</span>
-            </a>
-          </li>
-          <li>
-            <a class="project-row" href="projects/crownicles.html" data-preview="" data-preview-video="">
-              <h3 class="vt-crownicles">Crownicles</h3>
-              <span class="meta">Open source contributor to an RPG Discord bot</span>
-              <span class="engine">Node.js</span>
-              <span class="go" aria-hidden="true">View</span>
-            </a>
-          </li>
-        </ul>
+        <div class="glyphs" aria-hidden="true"></div>
+        <nav class="floor" aria-label="Scenes"></nav>
       </div>
     </section>
 
@@ -180,5 +220,6 @@
   </footer>
 
   <script src="js/site.js"></script>
+  <script src="js/stage.js"></script>
 </body>
 </html>
