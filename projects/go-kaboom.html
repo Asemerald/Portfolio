@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Go Kaboom! | Thomas Druesne</title>
+  <meta name="description" content="Go Kaboom!, a game made in Unity and released on Steam, with a modding pipeline open to the community.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../">Thomas Druesne</a>
+      <nav class="nav" aria-label="Main">
+        <a href="../#work" aria-current="page">Work</a>
+        <a href="../#about">About</a>
+        <a href="../#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!--
+    How to add videos and images on this page
+    Each <figure class="media"> is a slot. Fill ONE attribute:
+      data-youtube="VIDEO_ID"                   the part after watch?v= in the YouTube URL
+      data-video="../assets/media/clip.mp4"     a local file (add data-poster="..." for a cover image)
+      data-image="../assets/media/shot.jpg"     a still image
+    Leave them empty and the slot shows a "Coming soon" frame.
+  -->
+
+  <main id="main">
+    <section class="project-hero">
+      <div class="wrap">
+        <a class="back" href="../#work">All projects</a>
+        <h1 class="vt-gokaboom">Go Kaboom!</h1>
+        <p class="pitch">A game made in Unity and released on Steam, with a modding pipeline open to the community.</p>
+        <dl class="facts">
+          <div><dt>Role</dt><dd>Game programmer</dd></div>
+          <div><dt>Engine</dt><dd>Unity, C#</dd></div>
+          <div><dt>Platform</dt><dd>Steam</dd></div>
+          <!-- <div><dt>Team</dt><dd>…</dd></div> -->
+          <!-- <div><dt>Play</dt><dd><a href="…">Steam page</a></dd></div> -->
+        </dl>
+      </div>
+    </section>
+
+    <section class="trailer">
+      <div class="wrap">
+        <figure class="media" data-label="Go Kaboom! trailer" data-youtube="" data-video="" data-image="">
+          <div class="media-frame"></div>
+        </figure>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="case">
+          <h2>Overview</h2>
+          <div class="case-body">
+            <p>Go Kaboom! is released on Steam. Besides gameplay programming, I designed the architecture that lets the community make mods, and the pipeline that ships the game.</p>
+
+          </div>
+        </div>
+
+        <div class="case">
+          <h2>What I built</h2>
+          <div class="case-body">
+          <article class="system">
+            <div>
+              <h3>Modding architecture</h3>
+              <p>The game's architecture and a modding pipeline open to the community.</p>
+              <ul class="tags"><li>Architecture</li><li>Modding</li></ul>
+            </div>
+            <figure class="media" data-label="Clip: a community mod" data-youtube="" data-video="" data-image="">
+              <div class="media-frame"></div>
+            </figure>
+          </article>
+          <article class="system">
+            <div>
+              <h3>From version control to Steam</h3>
+              <p>A CI/CD pipeline that goes from version control to the Steam upload.</p>
+              <ul class="tags"><li>CI/CD</li><li>Steam</li></ul>
+            </div>
+            <figure class="media" data-label="Screenshot: build pipeline" data-youtube="" data-video="" data-image="">
+              <div class="media-frame"></div>
+            </figure>
+          </article>
+          <article class="system">
+            <div>
+              <h3>Steamworks integration</h3>
+              <p>Steamworks API integration.</p>
+              <ul class="tags"><li>Steamworks</li></ul>
+            </div>
+            <figure class="media" data-label="Screenshot: Steam features" data-youtube="" data-video="" data-image="">
+              <div class="media-frame"></div>
+            </figure>
+          </article>
+          <article class="system">
+            <div>
+              <h3>Gameplay programming</h3>
+              <p>Generalist gameplay programming across the game.</p>
+              <ul class="tags"><li>Unity</li><li>C#</li></ul>
+            </div>
+            <figure class="media" data-label="Gameplay clip" data-youtube="" data-video="" data-image="">
+              <div class="media-frame"></div>
+            </figure>
+          </article>
+          </div>
+        </div>
+
+        <div class="case">
+          <h2>Gallery</h2>
+          <div class="gallery">
+          <figure class="media" data-label="Gameplay clip" data-youtube="" data-video="" data-image="">
+            <div class="media-frame"></div>
+          </figure>
+          <figure class="media" data-label="Gameplay clip" data-youtube="" data-video="" data-image="">
+            <div class="media-frame"></div>
+          </figure>
+          </div>
+        </div>
+
+        <a class="next-project" href="crownicles.html">
+          <span>Next project</span>
+          <h2 class="vt-crownicles">Crownicles</h2>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap"><span>Thomas Druesne</span><a href="mailto:tdruesne05@gmail.com">tdruesne05@gmail.com</a></div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+</body>
+</html>

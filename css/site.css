@@ -1,0 +1,295 @@
+/* ==========================================================================
+   Thomas Druesne, portfolio
+   One stylesheet for every page. Tokens first, then layout, then components.
+   ========================================================================== */
+
+/* Cross-document view transitions: when a project row on the home page and
+   the project page share a view-transition-name, the browser morphs one into
+   the other on navigation. Browsers without support simply navigate. */
+@view-transition { navigation: auto; }
+
+:root {
+  /* Palette: night blue base, two "signal" colours borrowed from netcode
+     diagrams. Amber = server / authority, cyan = client / prediction. */
+  --bg:      #13202B;
+  --bg-2:    #182A37;
+  --ink:     #E8EEF0;
+  --mute:    #8CA0AA;
+  --line:    #2A3B48;
+  --server:  #F2B134;
+  --client:  #5FD3E6;
+
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body:    "Instrument Sans", "Segoe UI", system-ui, sans-serif;
+
+  /* Type scale (roughly a 1.333 ratio) */
+  --t-sm: 0.875rem;
+  --t-base: 1.0625rem;
+  --t-lead: 1.25rem;
+  --t-h3: 1.5rem;
+  --t-h2: clamp(2rem, 4vw, 2.75rem);
+  --t-h1: clamp(3rem, 7.5vw, 6rem);
+
+  --gutter: clamp(1.25rem, 4.5vw, 4rem);
+  --max: 1320px;
+  --radius: 6px;
+  --ease-out: cubic-bezier(.2, .8, .2, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--t-base);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+img, video, iframe, canvas { display: block; max-width: 100%; }
+a { color: inherit; }
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+p { margin: 0 0 1em; }
+:focus-visible { outline: 2px solid var(--client); outline-offset: 3px; border-radius: 2px; }
+
+.wrap { width: 100%; max-width: var(--max); margin-inline: auto; padding-inline: var(--gutter); }
+.skip { position: absolute; left: -9999px; }
+.skip:focus { left: 1rem; top: 1rem; z-index: 99; background: var(--server); color: var(--bg); padding: .5rem 1rem; }
+
+/* ---------- Header ------------------------------------------------------ */
+.site-header {
+  position: sticky; top: 0; z-index: 20;
+  background: color-mix(in srgb, var(--bg) 85%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid transparent;
+  transition: border-color .3s;
+  view-transition-name: site-header;
+}
+.site-header.is-scrolled { border-bottom-color: var(--line); }
+.site-header .wrap { display: flex; align-items: center; justify-content: space-between; height: 72px; }
+.brand { font-weight: 500; text-decoration: none; }
+.nav { display: flex; gap: 2rem; }
+.nav a { color: var(--mute); text-decoration: none; transition: color .2s; }
+.nav a:hover, .nav a[aria-current="page"] { color: var(--ink); }
+
+/* ---------- Buttons ----------------------------------------------------- */
+.btn {
+  display: inline-flex; align-items: center; gap: .5rem;
+  padding: .85rem 1.35rem;
+  border-radius: var(--radius);
+  font-weight: 500; text-decoration: none;
+  border: 1px solid var(--line);
+  transition: background .2s, border-color .2s, transform .2s var(--ease-out);
+}
+.btn:hover { border-color: var(--mute); }
+.btn:active { transform: translateY(1px); }
+.btn--primary { background: var(--server); border-color: var(--server); color: var(--bg); }
+.btn--primary:hover { background: #F5C35E; border-color: #F5C35E; }
+
+/* ---------- Hero -------------------------------------------------------- */
+.hero { padding-block: clamp(3rem, 8vh, 6rem) clamp(4rem, 10vh, 7rem); }
+.hero .wrap { display: grid; grid-template-columns: 1.05fr 1fr; gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+.hero h1 { font-size: var(--t-h1); line-height: .95; }
+.hero h1 .line { display: block; overflow: hidden; padding-bottom: .06em; }
+.hero h1 .line > span { display: block; }
+.hero .lead { font-size: var(--t-lead); color: var(--mute); max-width: 32em; margin-top: 1.75rem; }
+.hero .actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2.25rem; }
+.availability { margin-top: 2rem; font-size: var(--t-sm); color: var(--mute); display: flex; align-items: center; gap: .6rem; }
+.availability::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--client); box-shadow: 0 0 0 4px color-mix(in srgb, var(--client) 25%, transparent); }
+
+/* Load sequence: the headline lines rise out of their masks one after the
+   other, then the simulation fades in. This is the one orchestrated moment
+   on the page, everything else moves only when the visitor acts. */
+.js .hero h1 .line > span { transform: translateY(105%); }
+.js .hero .lead, .js .hero .actions, .js .hero .availability, .js .netsim { opacity: 0; }
+.is-loaded .hero h1 .line > span { transform: none; transition: transform .9s var(--ease-out); }
+.is-loaded .hero h1 .line:nth-child(2) > span { transition-delay: .08s; }
+.is-loaded .hero h1 .line:nth-child(3) > span { transition-delay: .16s; }
+.is-loaded .hero .lead, .is-loaded .hero .actions, .is-loaded .hero .availability { opacity: 1; transition: opacity .8s .45s; }
+.is-loaded .netsim { opacity: 1; transition: opacity 1s .6s; }
+
+/* ---------- Netcode simulation ----------------------------------------- */
+.netsim { position: relative; }
+.netsim canvas { width: 100%; aspect-ratio: 5 / 4; }
+.netsim-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.5rem; margin-top: 1rem; font-size: var(--t-sm); color: var(--mute); }
+.netsim-controls label { display: flex; align-items: center; gap: .75rem; }
+.netsim-controls output { color: var(--ink); font-variant-numeric: tabular-nums; min-width: 4.5ch; }
+.netsim input[type="range"] { accent-color: var(--client); width: 9rem; }
+.legend { display: flex; gap: 1.25rem; }
+.legend span { display: inline-flex; align-items: center; gap: .45rem; }
+.legend span::before { content: ""; width: 10px; height: 10px; border-radius: 50%; }
+.legend .is-client::before { background: var(--client); }
+.legend .is-server::before { background: var(--server); }
+.netsim-note { margin-top: .5rem; font-size: var(--t-sm); color: var(--mute); opacity: .75; }
+
+/* ---------- Sections ---------------------------------------------------- */
+.section { padding-block: clamp(4rem, 10vh, 7rem); border-top: 1px solid var(--line); }
+.section-head { display: flex; justify-content: space-between; align-items: end; gap: 2rem; margin-bottom: 3rem; }
+.section-head h2 { font-size: var(--t-h2); }
+.section-head p { color: var(--mute); max-width: 28em; margin: 0; }
+
+/* ---------- Featured project (BREACH) ----------------------------------- */
+.feature { display: grid; grid-template-columns: 1.3fr 1fr; gap: clamp(2rem, 4vw, 4rem); align-items: center; text-decoration: none; }
+.feature-media { position: relative; border-radius: var(--radius); overflow: hidden; }
+.feature-body h3 { font-size: clamp(2.5rem, 5vw, 4rem); }
+.feature-body .role { color: var(--server); margin: .5rem 0 1.25rem; }
+.feature-body p { color: var(--mute); }
+.systems { list-style: none; padding: 0; margin: 1.5rem 0 2rem; display: grid; gap: .5rem; }
+.systems li { padding-left: 1.25rem; position: relative; }
+.systems li::before { content: ""; position: absolute; left: 0; top: .7em; width: 6px; height: 6px; border-radius: 50%; background: var(--client); }
+.link-arrow { display: inline-flex; gap: .5rem; align-items: center; font-weight: 500; border-bottom: 1px solid var(--server); padding-bottom: 2px; }
+
+/* ---------- Project list ------------------------------------------------ */
+.projects { list-style: none; margin: 4rem 0 0; padding: 0; border-top: 1px solid var(--line); }
+.projects li { border-bottom: 1px solid var(--line); }
+.project-row {
+  display: grid; grid-template-columns: 1.2fr 1fr .6fr auto; gap: 2rem; align-items: baseline;
+  padding: 1.75rem 0; text-decoration: none;
+  transition: padding .35s var(--ease-out);
+}
+.project-row h3 { font-size: clamp(1.75rem, 3.2vw, 2.5rem); }
+.project-row .meta, .project-row .engine { color: var(--mute); }
+.project-row .go { color: var(--mute); transition: color .2s, transform .35s var(--ease-out); }
+.project-row:hover, .project-row:focus-visible { padding-left: 1rem; }
+.project-row:hover .go, .project-row:focus-visible .go { color: var(--server); transform: translateX(4px); }
+
+/* Floating preview that follows the cursor over the project list. It reads
+   the hovered row's data-preview (image) and data-preview-video (clip). */
+.hover-preview {
+  position: fixed; top: 0; left: 0; z-index: 30; pointer-events: none;
+  width: 320px; aspect-ratio: 16 / 9; border-radius: var(--radius); overflow: hidden;
+  background: var(--bg-2); opacity: 0; transform: translate(-50%, -50%) scale(.9);
+  transition: opacity .25s, transform .35s var(--ease-out);
+}
+.hover-preview.is-visible { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+.hover-preview img, .hover-preview video { width: 100%; height: 100%; object-fit: cover; }
+
+/* ---------- About & skills ---------------------------------------------- */
+.about { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 5rem); }
+.about .intro { font-size: var(--t-lead); line-height: 1.55; }
+.about .intro p:not(:first-child) { color: var(--mute); font-size: var(--t-base); }
+.skills { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem; }
+.skills h3 { font-family: var(--font-body); font-size: var(--t-base); font-weight: 500; color: var(--mute); margin-bottom: .75rem; letter-spacing: 0; }
+.skills ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .35rem; }
+
+/* Timeline: the background section really is a sequence, so years lead. */
+.timeline { list-style: none; margin: 4rem 0 0; padding: 0; }
+.timeline li { display: grid; grid-template-columns: 10rem 1fr; gap: 2rem; padding: 1.25rem 0; border-top: 1px solid var(--line); }
+.timeline .when { color: var(--mute); font-variant-numeric: tabular-nums; }
+.timeline .where { color: var(--mute); }
+
+/* ---------- Contact ----------------------------------------------------- */
+.contact h2 { font-size: var(--t-h1); line-height: .95; max-width: 12ch; }
+.contact .mail { display: inline-block; margin-top: 2rem; font-family: var(--font-display); font-size: clamp(1.5rem, 3.5vw, 2.5rem); text-decoration: none; border-bottom: 2px solid var(--server); }
+.socials { display: flex; flex-wrap: wrap; gap: 1.5rem; margin-top: 2.5rem; }
+.socials a { color: var(--mute); text-decoration: none; }
+.socials a:hover { color: var(--ink); }
+.site-footer { padding-block: 2rem; color: var(--mute); font-size: var(--t-sm); border-top: 1px solid var(--line); }
+.site-footer .wrap { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+
+/* ---------- Media slots (trailers, clips) ------------------------------ */
+/* A <figure class="media"> becomes a YouTube embed, a local video or an
+   image depending on its data attributes. With none set it shows a framed
+   placeholder, so the layout is final before the videos exist. */
+.media { margin: 0; }
+.media-frame {
+  position: relative; aspect-ratio: 16 / 9; border-radius: var(--radius); overflow: hidden;
+  background:
+    linear-gradient(135deg, color-mix(in srgb, var(--client) 8%, transparent), transparent 60%),
+    var(--bg-2);
+  border: 1px solid var(--line);
+}
+.media-frame iframe, .media-frame video, .media-frame img { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: cover; }
+.media-frame .placeholder {
+  position: absolute; inset: 0; display: grid; place-items: center; text-align: center;
+  color: var(--mute); font-size: var(--t-sm); padding: 1rem;
+}
+.media-frame .placeholder strong { display: block; color: var(--ink); font-family: var(--font-display); font-size: var(--t-h3); margin-bottom: .25rem; }
+.media-play {
+  position: absolute; inset: 0; display: grid; place-items: center; cursor: pointer;
+  background: none; border: 0; color: var(--ink);
+}
+.media-play span {
+  width: 76px; height: 76px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--server); color: var(--bg);
+  transition: transform .3s var(--ease-out);
+}
+.media-play:hover span { transform: scale(1.08); }
+.media figcaption { margin-top: .75rem; color: var(--mute); font-size: var(--t-sm); }
+
+/* ---------- Project page ----------------------------------------------- */
+.project-hero { padding-block: clamp(2.5rem, 7vh, 5rem) 2.5rem; }
+.back { color: var(--mute); text-decoration: none; display: inline-flex; gap: .5rem; margin-bottom: 2rem; }
+.back:hover { color: var(--ink); }
+.project-hero h1 { font-size: var(--t-h1); line-height: .95; }
+.project-hero .pitch { font-size: var(--t-lead); color: var(--mute); max-width: 36em; margin-top: 1.25rem; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1.5rem; margin: 2.5rem 0 0; padding: 1.5rem 0 0; border-top: 1px solid var(--line); }
+.facts div { margin: 0; }
+.facts dt { color: var(--mute); font-size: var(--t-sm); }
+.facts dd { margin: .25rem 0 0; }
+.facts dd a { text-decoration-color: var(--server); text-underline-offset: 3px; }
+
+.trailer { margin-bottom: clamp(4rem, 10vh, 6rem); }
+
+.case { display: grid; grid-template-columns: 1fr 2fr; gap: clamp(2rem, 5vw, 5rem); padding-block: clamp(3rem, 8vh, 5rem); border-top: 1px solid var(--line); }
+.case > h2 { font-size: var(--t-h2); position: sticky; top: 100px; align-self: start; }
+.case-body > p { color: var(--mute); max-width: 38em; }
+.case-body > p:first-child { color: var(--ink); font-size: var(--t-lead); }
+
+.system { padding-block: 2rem; border-top: 1px solid var(--line); display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; align-items: start; }
+.system:first-of-type { border-top: 0; padding-top: 0; }
+.system h3 { font-size: var(--t-h3); margin-bottom: .75rem; }
+.system p { color: var(--mute); margin: 0 0 .75em; }
+.system .tags { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; padding: 0; list-style: none; }
+.system .tags li { font-size: var(--t-sm); color: var(--client); border: 1px solid color-mix(in srgb, var(--client) 35%, transparent); border-radius: 999px; padding: .15rem .7rem; }
+.system--text { grid-template-columns: 1fr; }
+
+.gallery { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+
+.next-project { display: block; padding-block: clamp(3rem, 10vh, 6rem); border-top: 1px solid var(--line); text-decoration: none; }
+.next-project span { color: var(--mute); }
+.next-project h2 { font-size: var(--t-h1); line-height: .95; transition: color .25s; }
+.next-project:hover h2 { color: var(--server); }
+
+/* Shared element names for the home → project morph */
+.vt-breach    { view-transition-name: title-breach; }
+.vt-gokaboom  { view-transition-name: title-gokaboom; }
+.vt-outofstock{ view-transition-name: title-outofstock; }
+.vt-override  { view-transition-name: title-override; }
+.vt-crownicles{ view-transition-name: title-crownicles; }
+::view-transition-group(*) { animation-duration: .5s; animation-timing-function: var(--ease-out); }
+
+/* ---------- Responsive -------------------------------------------------- */
+@media (max-width: 900px) {
+  .hero .wrap, .feature, .about, .case, .system { grid-template-columns: 1fr; }
+  .case > h2 { position: static; }
+  .project-row { grid-template-columns: 1fr auto; gap: .25rem 1rem; }
+  .project-row .meta { grid-column: 1; grid-row: 2; }
+  .project-row .engine { display: none; }
+  .project-row .go { grid-column: 2; grid-row: 1 / span 2; align-self: center; }
+  .section-head { flex-direction: column; align-items: start; }
+  .timeline li { grid-template-columns: 1fr; gap: .25rem; }
+  .gallery { grid-template-columns: 1fr; }
+  .hover-preview { display: none; }
+}
+@media (max-width: 560px) {
+  .nav { gap: 1.1rem; font-size: var(--t-sm); }
+  .brand { font-size: var(--t-sm); }
+  .skills { grid-template-columns: 1fr; }
+}
+
+/* ---------- Reduced motion --------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0s !important; transition-delay: 0s !important; animation-duration: 0s !important; }
+  .js .hero h1 .line > span { transform: none; }
+  .js .hero .lead, .js .hero .actions, .js .hero .availability, .js .netsim { opacity: 1; }
+}

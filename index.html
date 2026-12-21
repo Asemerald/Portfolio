@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thomas Druesne, gameplay and network programmer</title>
+  <meta name="description" content="Gameplay and network programmer. Lead game programmer on BREACH, a competitive online FPS in Unreal Engine 5.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="./">Thomas Druesne</a>
+      <nav class="nav" aria-label="Main">
+        <a href="#work">Work</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero ------------------------------------------------------------>
+    <section class="hero">
+      <div class="wrap">
+        <div>
+          <h1>
+            <span class="line"><span>Gameplay &amp;</span></span>
+            <span class="line"><span>network</span></span>
+            <span class="line"><span>programmer</span></span>
+          </h1>
+          <p class="lead">I make sure what players see on their screen is what the server decided. Lead game programmer on BREACH, a competitive online FPS in Unreal Engine&nbsp;5.</p>
+          <div class="actions">
+            <a class="btn btn--primary" href="#work">See my work</a>
+            <a class="btn" href="#contact">Get in touch</a>
+          </div>
+          <p class="availability">Available from June 2027</p>
+        </div>
+
+        <figure class="netsim" data-netsim>
+          <canvas role="img" aria-label="Animated diagram: a client predicts its movement immediately, the server applies the inputs after a delay and sometimes corrects the client."></canvas>
+          <figcaption>
+            <div class="netsim-controls">
+              <label>Round trip
+                <input type="range" min="20" max="300" step="10" value="120" aria-label="Simulated round trip latency">
+                <output>120 ms</output>
+              </label>
+              <span class="legend"><span class="is-client">Predicted</span><span class="is-server">Authoritative</span></span>
+            </div>
+            <p class="netsim-note">Live simulation of client prediction and server reconciliation. Drag the latency and watch the correction grow.</p>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Work ------------------------------------------------------------>
+    <section class="section" id="work">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Selected work</h2>
+          <p>Each project has its own page with videos and a breakdown of the systems I built.</p>
+        </div>
+
+        <a class="feature" href="projects/breach.html">
+          <!-- Fill one of data-youtube / data-video / data-image to replace the placeholder -->
+          <figure class="media feature-media" data-label="BREACH trailer" data-youtube="" data-video="" data-image="">
+            <div class="media-frame"></div>
+          </figure>
+          <div class="feature-body">
+            <h3 class="vt-breach">BREACH</h3>
+            <p class="role">Lead game programmer, Unreal Engine 5</p>
+            <p>A competitive online FPS. I own the movement, the gadgets and the tools designers use to tune them, all replicated and server-authoritative.</p>
+            <ul class="systems">
+              <li>Custom CMC state machine: momentum, vault, gravity switch</li>
+              <li>Client prediction with saved moves, server validation</li>
+              <li>Server-authoritative gadgets and designer telemetry</li>
+              <li>Dedicated server, EOS engine patch, Horde and UGS CI</li>
+            </ul>
+            <span class="link-arrow">Read the breakdown</span>
+          </div>
+        </a>
+
+        <!-- data-preview / data-preview-video feed the floating hover preview -->
+        <ul class="projects">
+          <li>
+            <a class="project-row" href="projects/out-of-stock.html" data-preview="" data-preview-video="">
+              <h3 class="vt-outofstock">Out of Stock!</h3>
+              <span class="meta">Network programmer, two awards at the Tencent Awards 2025</span>
+              <span class="engine">Unity</span>
+              <span class="go" aria-hidden="true">View</span>
+            </a>
+          </li>
+          <li>
+            <a class="project-row" href="projects/override.html" data-preview="" data-preview-video="">
+              <h3 class="vt-override">Override</h3>
+              <span class="meta">Network and GPU performance optimization</span>
+              <span class="engine">Unreal Engine</span>
+              <span class="go" aria-hidden="true">View</span>
+            </a>
+          </li>
+          <li>
+            <a class="project-row" href="projects/go-kaboom.html" data-preview="" data-preview-video="">
+              <h3 class="vt-gokaboom">Go Kaboom!</h3>
+              <span class="meta">Game programmer, released on Steam, modding pipeline</span>
+              <span class="engine">Unity</span>
+              <span class="go" aria-hidden="true">View</span>
+            </a>
+          </li>
+          <li>
+            <a class="project-row" href="projects/crownicles.html" data-preview="" data-preview-video="">
+              <h3 class="vt-crownicles">Crownicles</h3>
+              <span class="meta">Open source contributor to an RPG Discord bot</span>
+              <span class="engine">Node.js</span>
+              <span class="go" aria-hidden="true">View</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- About ----------------------------------------------------------->
+    <section class="section" id="about">
+      <div class="wrap">
+        <div class="about">
+          <div class="intro">
+            <p>I build gameplay systems in Unreal Engine 5 with C++ and Blueprints, with a strong focus on 3C and game feel.</p>
+            <p>My network background means my features ship replicated, server-authoritative and profiled. I am finishing a master's in Game Programming &amp; Management at Rubika and I'm looking for a gameplay or network programmer role from June 2027.</p>
+          </div>
+          <div class="skills">
+            <div>
+              <h3>Gameplay</h3>
+              <ul><li>UE C++ and Blueprints</li><li>3C, CMC and game feel</li><li>Designer tools</li></ul>
+            </div>
+            <div>
+              <h3>Network</h3>
+              <ul><li>Replication and RPCs</li><li>Client prediction</li><li>Dedicated servers, EOS</li></ul>
+            </div>
+            <div>
+              <h3>Production</h3>
+              <ul><li>Profiling, network and GPU</li><li>CI/CD: Horde, UGS, Steam</li><li>Perforce, Git</li></ul>
+            </div>
+            <div>
+              <h3>Languages and engines</h3>
+              <ul><li>C++, C#, JavaScript, Python</li><li>Unreal Engine, Unity</li><li>FMOD, Steamworks</li></ul>
+            </div>
+          </div>
+        </div>
+
+        <ol class="timeline" reversed>
+          <li><span class="when">2023 to 2027</span><span><strong>Master's, Game Programming &amp; Management</strong><br><span class="where">Rubika, Valenciennes</span></span></li>
+          <li><span class="when">2025 to 2027</span><span><strong>Student union president</strong><br><span class="where">Rubika, Valenciennes. Elected in 2025 and 2026.</span></span></li>
+          <li><span class="when">2021 to 2023</span><span><strong>Bachelor's, Game Design</strong><br><span class="where">Rubika, Valenciennes</span></span></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Contact --------------------------------------------------------->
+    <section class="section contact" id="contact">
+      <div class="wrap">
+        <h2>Let's build something online</h2>
+        <a class="mail" href="mailto:tdruesne05@gmail.com">tdruesne05@gmail.com</a>
+        <div class="socials">
+          <a href="https://github.com/Asemerald">GitHub</a>
+          <a href="https://www.linkedin.com/in/thomas-druesne/">LinkedIn</a>
+          <a href="https://aseuh.itch.io/">itch.io</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap"><span>Thomas Druesne</span><span>English C2, French native</span></div>
+  </footer>
+
+  <script src="js/site.js"></script>
+  <script src="js/netsim.js"></script>
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BREACH | Thomas Druesne</title>
+  <meta name="description" content="BREACH, a competitive online FPS in Unreal Engine 5. Breakdown of the movement, netcode and tools by its lead game programmer.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../">Thomas Druesne</a>
+      <nav class="nav" aria-label="Main">
+        <a href="../#work" aria-current="page">Work</a>
+        <a href="../#about">About</a>
+        <a href="../#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!--
+    How to add videos and images on this page
+    Each <figure class="media"> is a slot. Fill ONE attribute:
+      data-youtube="VIDEO_ID"                   the part after watch?v= in the YouTube URL
+      data-video="../assets/media/clip.mp4"     a local file (add data-poster="..." for a cover image)
+      data-image="../assets/media/shot.jpg"     a still image
+    Leave them empty and the slot shows a "Coming soon" frame.
+  -->
+
+  <main id="main">
+    <section class="project-hero">
+      <div class="wrap">
+        <a class="back" href="../#work">All projects</a>
+        <h1 class="vt-breach">BREACH</h1>
+        <p class="pitch">A competitive online FPS in Unreal Engine&nbsp;5. As lead game programmer I own the movement, the gadgets and the tools designers use to tune them.</p>
+        <dl class="facts">
+          <div><dt>Role</dt><dd>Lead game programmer</dd></div>
+          <div><dt>Engine</dt><dd>Unreal Engine 5, C++ and Blueprints</dd></div>
+          <div><dt>Genre</dt><dd>Competitive online FPS</dd></div>
+          <!-- <div><dt>Team</dt><dd>…</dd></div> -->
+          <!-- <div><dt>Year</dt><dd>…</dd></div> -->
+          <!-- <div><dt>Play</dt><dd><a href="…">Store page</a></dd></div> -->
+        </dl>
+      </div>
+    </section>
+
+    <section class="trailer">
+      <div class="wrap">
+        <figure class="media" data-label="BREACH trailer" data-youtube="" data-video="" data-image="">
+          <div class="media-frame"></div>
+        </figure>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="case">
+          <h2>Overview</h2>
+          <div class="case-body">
+            <p>Movement is the core of BREACH: players chain momentum, vaults and gravity switches in fights where a few milliseconds decide who wins.</p>
+            <p>My job is to make that movement feel immediate on every client while the server stays the only authority, and to give designers the data to tune it.</p>
+
+          </div>
+        </div>
+
+        <div class="case">
+          <h2>What I built</h2>
+          <div class="case-body">
+          <article class="system">
+            <div>
+              <h3>Movement state machine</h3>
+              <p>Momentum, vault and gravity switch are states of a custom state machine built inside the Character Movement Component.</p>
+              <p>Each state owns its own physics and transitions, so a new move can be added without rewriting the others.</p>
+              <ul class="tags"><li>UE C++</li><li>CMC</li><li>3C</li></ul>
+            </div>
+            <figure class="media" data-label="Clip: momentum, vault and gravity switch" data-youtube="" data-video="" data-image="">
+              <div class="media-frame"></div>
+            </figure>
+          </article>
+          <article class="system">
+            <div>
+              <h3>Client prediction and server validation</h3>
+              <p>The custom moves go through the CMC saved moves: the client predicts them locally and the server replays them to validate.</p>
+              <p>That keeps movement responsive at high ping without trusting the client. Aim assist is part of the same work.</p>
+              <ul class="tags"><li>Saved moves</li><li>Replication</li><li>Aim assist</li></ul>
+            </div>
+            <figure class="media" data-label="Clip: movement under latency" data-youtube="" data-video="" data-image="">
+              <div class="media-frame"></div>
+            </figure>
+          </article>
+          <article class="system">
+            <div>
+              <h3>Server-authoritative gadgets</h3>
+              <p>Gadgets run on the server. Clients ask through RPCs and receive the replicated result.</p>
+              <p>Dormancy keeps idle gadgets out of the replication budget until something happens to them.</p>
+              <ul class="tags"><li>RPC</li><li>Dormancy</li><li>Authority</li></ul>
+            </div>
+            <figure class="media" data-label="Clip: gadgets in a match" data-youtube="" data-video="" data-image="">
+              <div class="media-frame"></div>
+            </figure>
+          </article>
+          <article class="system">
+            <div>
+              <h3>Telemetry for designers</h3>
+              <p>A telemetry tool records gameplay data during playtests so designers can tune movement and gadgets from evidence instead of impressions.</p>
+              <ul class="tags"><li>Tools</li><li>Playtests</li></ul>
+            </div>
+            <figure class="media" data-label="Screenshot: telemetry tool" data-youtube="" data-video="" data-image="">
+              <div class="media-frame"></div>
+            </figure>
+          </article>
+          <article class="system">
+            <div>
+              <h3>Dedicated server and build pipeline</h3>
+              <p>The game runs on a dedicated server with an engine patch for Epic Online Services.</p>
+              <p>Builds are produced and distributed with Horde and Unreal Game Sync, so the team always plays the latest version.</p>
+              <ul class="tags"><li>EOS</li><li>Horde</li><li>UGS</li></ul>
+            </div>
+            <figure class="media" data-label="Screenshot: build pipeline" data-youtube="" data-video="" data-image="">
+              <div class="media-frame"></div>
+            </figure>
+          </article>
+          </div>
+        </div>
+
+        <div class="case">
+          <h2>Gallery</h2>
+          <div class="gallery">
+          <figure class="media" data-label="Gameplay clip" data-youtube="" data-video="" data-image="">
+            <div class="media-frame"></div>
+          </figure>
+          <figure class="media" data-label="Gameplay clip" data-youtube="" data-video="" data-image="">
+            <div class="media-frame"></div>
+          </figure>
+          <figure class="media" data-label="Gameplay clip" data-youtube="" data-video="" data-image="">
+            <div class="media-frame"></div>
+          </figure>
+          <figure class="media" data-label="Gameplay clip" data-youtube="" data-video="" data-image="">
+            <div class="media-frame"></div>
+          </figure>
+          </div>
+        </div>
+
+        <a class="next-project" href="out-of-stock.html">
+          <span>Next project</span>
+          <h2 class="vt-outofstock">Out of Stock!</h2>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap"><span>Thomas Druesne</span><a href="mailto:tdruesne05@gmail.com">tdruesne05@gmail.com</a></div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+</body>
+</html>

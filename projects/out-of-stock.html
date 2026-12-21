@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Out of Stock! | Thomas Druesne</title>
+  <meta name="description" content="Out of Stock!, a multiplayer game made in Unity. Network programming breakdown.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../">Thomas Druesne</a>
+      <nav class="nav" aria-label="Main">
+        <a href="../#work" aria-current="page">Work</a>
+        <a href="../#about">About</a>
+        <a href="../#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!--
+    How to add videos and images on this page
+    Each <figure class="media"> is a slot. Fill ONE attribute:
+      data-youtube="VIDEO_ID"                   the part after watch?v= in the YouTube URL
+      data-video="../assets/media/clip.mp4"     a local file (add data-poster="..." for a cover image)
+      data-image="../assets/media/shot.jpg"     a still image
+    Leave them empty and the slot shows a "Coming soon" frame.
+  -->
+
+  <main id="main">
+    <section class="project-hero">
+      <div class="wrap">
+        <a class="back" href="../#work">All projects</a>
+        <h1 class="vt-outofstock">Out of Stock!</h1>
+        <p class="pitch">A multiplayer game made in Unity, winner of two awards at the Tencent Awards 2025. I was the network programmer.</p>
+        <dl class="facts">
+          <div><dt>Role</dt><dd>Network programmer</dd></div>
+          <div><dt>Engine</dt><dd>Unity, C#</dd></div>
+          <div><dt>Awards</dt><dd>Two awards at the Tencent Awards 2025</dd></div>
+          <!-- <div><dt>Team</dt><dd>…</dd></div> -->
+          <!-- <div><dt>Play</dt><dd><a href="…">Store or itch.io page</a></dd></div> -->
+        </dl>
+      </div>
+    </section>
+
+    <section class="trailer">
+      <div class="wrap">
+        <figure class="media" data-label="Out of Stock! trailer" data-youtube="" data-video="" data-image="">
+          <div class="media-frame"></div>
+        </figure>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="case">
+          <h2>Overview</h2>
+          <div class="case-body">
+            <p>Out of Stock! is a multiplayer game made in Unity. I built its networking: everything players move or touch is replicated.</p>
+            <p>I also integrated the audio middleware and the platform SDKs.</p>
+            <!-- Name the two Tencent Awards categories here once you want them on the page. -->
+          </div>
+        </div>
+
+        <div class="case">
+          <h2>What I built</h2>
+          <div class="case-body">
+          <article class="system">
+            <div>
+              <h3>Replicated movement and interactables</h3>
+              <p>Player movement and every interactable object are replicated, so all players see the same shop at the same time.</p>
+              <ul class="tags"><li>Unity</li><li>Networking</li></ul>
+            </div>
+            <figure class="media" data-label="Clip: multiplayer gameplay" data-youtube="" data-video="" data-image="">
+              <div class="media-frame"></div>
+            </figure>
+          </article>
+          <article class="system">
+            <div>
+              <h3>Sound design integration</h3>
+              <p>Sound design is driven through FMOD, wired to gameplay events.</p>
+              <ul class="tags"><li>FMOD</li></ul>
+            </div>
+            <figure class="media" data-label="Clip: sound in game" data-youtube="" data-video="" data-image="">
+              <div class="media-frame"></div>
+            </figure>
+          </article>
+          <article class="system">
+            <div>
+              <h3>Platform integration</h3>
+              <p>Steamworks API and Discord SDK integration.</p>
+              <ul class="tags"><li>Steamworks</li><li>Discord SDK</li></ul>
+            </div>
+            <figure class="media" data-label="Screenshot: Steam and Discord features" data-youtube="" data-video="" data-image="">
+              <div class="media-frame"></div>
+            </figure>
+          </article>
+          </div>
+        </div>
+
+        <div class="case">
+          <h2>Gallery</h2>
+          <div class="gallery">
+          <figure class="media" data-label="Gameplay clip" data-youtube="" data-video="" data-image="">
+            <div class="media-frame"></div>
+          </figure>
+          <figure class="media" data-label="Gameplay clip" data-youtube="" data-video="" data-image="">
+            <div class="media-frame"></div>
+          </figure>
+          </div>
+        </div>
+
+        <a class="next-project" href="override.html">
+          <span>Next project</span>
+          <h2 class="vt-override">Override</h2>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap"><span>Thomas Druesne</span><a href="mailto:tdruesne05@gmail.com">tdruesne05@gmail.com</a></div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Override | Thomas Druesne</title>
+  <meta name="description" content="Override, an Unreal Engine project. Network and GPU performance optimization breakdown.">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../">Thomas Druesne</a>
+      <nav class="nav" aria-label="Main">
+        <a href="../#work" aria-current="page">Work</a>
+        <a href="../#about">About</a>
+        <a href="../#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!--
+    How to add videos and images on this page
+    Each <figure class="media"> is a slot. Fill ONE attribute:
+      data-youtube="VIDEO_ID"                   the part after watch?v= in the YouTube URL
+      data-video="../assets/media/clip.mp4"     a local file (add data-poster="..." for a cover image)
+      data-image="../assets/media/shot.jpg"     a still image
+    Leave them empty and the slot shows a "Coming soon" frame.
+  -->
+
+  <main id="main">
+    <section class="project-hero">
+      <div class="wrap">
+        <a class="back" href="../#work">All projects</a>
+        <h1 class="vt-override">Override</h1>
+        <p class="pitch">An Unreal Engine project where I was in charge of network and performance optimization.</p>
+        <dl class="facts">
+          <div><dt>Role</dt><dd>Network and performance optimization</dd></div>
+          <div><dt>Engine</dt><dd>Unreal Engine</dd></div>
+          <!-- <div><dt>Team</dt><dd>…</dd></div> -->
+          <!-- <div><dt>Year</dt><dd>…</dd></div> -->
+        </dl>
+      </div>
+    </section>
+
+    <section class="trailer">
+      <div class="wrap">
+        <figure class="media" data-label="Override trailer" data-youtube="" data-video="" data-image="">
+          <div class="media-frame"></div>
+        </figure>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="case">
+          <h2>Overview</h2>
+          <div class="case-body">
+            <p>I audited Override's network and GPU performance across several hardware configurations, wrote reports for the team and implemented the optimizations.</p>
+            <!-- Results: uncomment and fill in with your measured numbers.
+            <dl class="facts">
+              <div><dt>Bandwidth</dt><dd>−[X] %</dd></div>
+              <div><dt>GPU rendering</dt><dd>−[X] ms per frame</dd></div>
+            </dl>
+            -->
+          </div>
+        </div>
+
+        <div class="case">
+          <h2>What I built</h2>
+          <div class="case-body">
+          <article class="system">
+            <div>
+              <h3>Network audit</h3>
+              <p>Profiling of what the game sends over the network, to find and cut the replication cost that did not need to be there.</p>
+              <ul class="tags"><li>Bandwidth</li><li>Replication</li></ul>
+            </div>
+            <figure class="media" data-label="Screenshot: network profiler" data-youtube="" data-video="" data-image="">
+              <div class="media-frame"></div>
+            </figure>
+          </article>
+          <article class="system">
+            <div>
+              <h3>GPU audit</h3>
+              <p>Profiling of the rendering cost per frame to find the most expensive passes and reduce them.</p>
+              <ul class="tags"><li>GPU</li><li>Profiling</li></ul>
+            </div>
+            <figure class="media" data-label="Screenshot: GPU profiler" data-youtube="" data-video="" data-image="">
+              <div class="media-frame"></div>
+            </figure>
+          </article>
+          <article class="system">
+            <div>
+              <h3>Reports across hardware</h3>
+              <p>Results measured and compared on several hardware configurations, written up as reports for the team.</p>
+              <ul class="tags"><li>Reports</li></ul>
+            </div>
+            <figure class="media" data-label="Screenshot: performance report" data-youtube="" data-video="" data-image="">
+              <div class="media-frame"></div>
+            </figure>
+          </article>
+          </div>
+        </div>
+
+        <div class="case">
+          <h2>Gallery</h2>
+          <div class="gallery">
+          <figure class="media" data-label="Before and after" data-youtube="" data-video="" data-image="">
+            <div class="media-frame"></div>
+          </figure>
+          <figure class="media" data-label="Before and after" data-youtube="" data-video="" data-image="">
+            <div class="media-frame"></div>
+          </figure>
+          </div>
+        </div>
+
+        <a class="next-project" href="go-kaboom.html">
+          <span>Next project</span>
+          <h2 class="vt-gokaboom">Go Kaboom!</h2>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap"><span>Thomas Druesne</span><a href="mailto:tdruesne05@gmail.com">tdruesne05@gmail.com</a></div>
+  </footer>
+
+  <script src="../js/site.js"></script>
+</body>
+</html>
