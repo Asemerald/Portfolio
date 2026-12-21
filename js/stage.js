@@ -85,13 +85,14 @@
     // bar showing or hiding must not change the scroll distances.
     step = Math.round(view.offsetHeight * 0.95);
 
-    // A text scene that does not fit gets extra scroll to pan through it.
+    // "extra" is scroll during which a scene stays put. Every project gets a
+    // pause, so a quick scroll does not fly past it (BREACH uses it to flip).
+    // A text scene that does not fit gets just enough to pan through it.
     extra = scenes.map((s) => {
+      if (s.querySelector(".scene-media")) return Math.round(step * 0.5);
       const pan = s.querySelector(".scene-pan");
       return pan ? Math.max(0, pan.offsetHeight - pan.parentElement.clientHeight) : 0;
     });
-    // BREACH also gets extra scroll: the distance over which its title flips.
-    extra[scenes.findIndex((s) => s.classList.contains("scene--breach"))] = Math.round(step * 0.5);
     starts = [0];
     for (let i = 1; i <= last; i++) starts[i] = starts[i - 1] + extra[i - 1] + step;
 
