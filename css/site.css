@@ -116,6 +116,7 @@ p { margin: 0 0 1em; }
 .scene .actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.5rem; }
 .scene .role { color: var(--accent); margin-bottom: 1rem; }
 .scene .scene-text > p { max-width: 32em; }
+.link-arrow--alt { margin-left: 1.5rem; border-bottom-color: var(--line); }
 .scene-media { display: block; text-decoration: none; }
 
 /* ---------- Award medals ------------------------------------------------ */
@@ -133,7 +134,10 @@ p { margin: 0 0 1em; }
   box-shadow: 0 10px 22px rgb(28 33 38 / .28);
 }
 .medal + .medal { rotate: 7deg; }
-.medal img { width: 72%; height: auto; }
+/* The badge is a square picture inside a round medal: 64% keeps its corners
+   clear of the gold rim, and multiply makes its white background take the
+   medal's colour instead of showing as a square. */
+.medal img { width: 64%; height: auto; mix-blend-mode: multiply; }
 /* The shine: a slanted white band that crosses the medal every few seconds. */
 .medal::after {
   content: ""; position: absolute; inset: 0;
