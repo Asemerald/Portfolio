@@ -219,6 +219,10 @@
       scene.style.setProperty("--o", o.toFixed(3));
       scene.style.setProperty("--dir", pos < i ? 1 : -1);
       scene.classList.toggle("is-live", o > 0);
+      // Award medals: stamp once the scene is nearly fully there, and only
+      // reset when it is gone, so they do not vanish while it fades out.
+      if (i === active && o > 0.85) scene.classList.add("is-stamped");
+      else if (o === 0) scene.classList.remove("is-stamped");
     });
 
     buttons.forEach((b, i) => b.style.setProperty("--fill", clamp(pos - i + 1).toFixed(3)));

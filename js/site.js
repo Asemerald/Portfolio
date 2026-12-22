@@ -74,3 +74,13 @@ document.querySelectorAll(".media").forEach((fig) => {
     frame.innerHTML = `<div class="placeholder"><div><strong>${label}</strong>Coming soon</div></div>`;
   }
 });
+
+/* ---- Award medals on project pages ------------------------------------- */
+// Stamp them the first time the trailer is mostly on screen.
+document.querySelectorAll("[data-stamp]").forEach((host) => {
+  new IntersectionObserver(([entry], observer) => {
+    if (!entry.isIntersecting) return;
+    host.classList.add("is-stamped");
+    observer.disconnect();
+  }, { threshold: 0.6 }).observe(host);
+});

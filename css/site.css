@@ -117,6 +117,47 @@ p { margin: 0 0 1em; }
 .scene .role { color: var(--accent); margin-bottom: 1rem; }
 .scene .scene-text > p { max-width: 32em; }
 .scene-media { display: block; text-decoration: none; }
+
+/* ---------- Award medals ------------------------------------------------ */
+/* Two medals pinned on a trailer. They are visible by default; when motion
+   is allowed they wait for .is-stamped (added by JS) to slam onto the clip. */
+.awards-host { position: relative; }
+.medals { position: absolute; z-index: 2; top: -36px; right: -14px; display: flex; gap: 8px; margin: 0; padding: 0; list-style: none; pointer-events: none; }
+.medal {
+  position: relative; overflow: hidden; display: grid; place-items: center;
+  width: clamp(96px, 10vw, 148px); aspect-ratio: 1; border-radius: 50%; rotate: -8deg;
+  /* cream centre on top of a gold rim made of alternating light and dark */
+  background:
+    radial-gradient(closest-side, #fffdf5 0 87%, transparent 88%),
+    conic-gradient(from 20deg, #8a6410, #ffe48a, #b8861b, #fff0b0, #9c7214, #f3c940, #8a6410);
+  box-shadow: 0 10px 22px rgb(28 33 38 / .28);
+}
+.medal + .medal { rotate: 7deg; }
+.medal img { width: 72%; height: auto; }
+/* The shine: a slanted white band that crosses the medal every few seconds. */
+.medal::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(115deg, transparent 38%, rgb(255 255 255 / .9) 50%, transparent 62%);
+  translate: -110% 0; animation: shine 3.2s ease-in-out 1.2s infinite;
+}
+.medal + .medal::after { animation-delay: 1.45s; }
+@keyframes shine { 0% { translate: -110% 0; } 35%, 100% { translate: 110% 0; } }
+@media (prefers-reduced-motion: no-preference) {
+  .is-pinned .medal, .js [data-stamp] .medal { opacity: 0; }
+  .is-pinned .is-stamped .medal, .js [data-stamp].is-stamped .medal { animation: stamp .55s cubic-bezier(.3, .7, .3, 1) both; }
+  .is-pinned .is-stamped .medal + .medal, .js [data-stamp].is-stamped .medal + .medal { animation-delay: .42s; }
+  /* the clip takes the hit each time a medal lands */
+  .is-pinned .is-stamped .awards-host .media, .js [data-stamp].is-stamped .media { animation: jolt .22s linear .3s, jolt .22s linear .72s; }
+}
+/* Falls from close to the camera, squashes on impact, sends out a ring. */
+@keyframes stamp {
+  0%   { opacity: 0; scale: 2.6; box-shadow: 0 40px 60px rgb(28 33 38 / .2); }
+  55%  { opacity: 1; scale: .9; box-shadow: 0 0 0 0 rgb(243 201 64 / .9); }
+  75%  { scale: 1.06; }
+  100% { opacity: 1; scale: 1; box-shadow: 0 0 0 22px rgb(243 201 64 / 0), 0 10px 22px rgb(28 33 38 / .28); }
+}
+@keyframes jolt { 25% { translate: -4px 3px; } 50% { translate: 3px -2px; } 75% { translate: -2px 0; } }
+@media (prefers-reduced-motion: reduce) { .medal::after { display: none; } }
 .availability { font-size: var(--t-sm); color: var(--mute); display: flex; align-items: center; gap: .6rem; margin: 0; }
 .availability::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 25%, transparent); }
 .scroll-cue { font-size: var(--t-sm); color: var(--mute); margin: 0; }
@@ -149,7 +190,7 @@ p { margin: 0 0 1em; }
 /* Short laptop screens: cap the clip's width so its 16:9 height still fits,
    and shrink the three-line contact title. */
 @media (min-width: 901px) {
-  .is-pinned .scene-media { width: 100%; max-width: calc((100svh - 236px - 14vh) * 16 / 9); }
+  .is-pinned .scene-media, .is-pinned .awards-host { width: 100%; max-width: calc((100svh - 236px - 14vh) * 16 / 9); }
 }
 .is-pinned .scene--contact .scene-title { font-size: min(8.5vw, 11vh, 7rem); }
 
@@ -291,7 +332,9 @@ p { margin: 0 0 1em; }
 @media (max-width: 900px) {
   .scene-body { grid-template-columns: 1fr; }
   .is-pinned .scene:not(.scene--intro) .scene-body { display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch; gap: 1rem; }
-  .is-pinned .scene-media { order: -1; }
+  .is-pinned .scene-media, .is-pinned .awards-host { order: -1; }
+  .medals { top: 6px; right: 6px; gap: 4px; }
+  .medal { width: 78px; }
   .is-pinned .systems { display: none; }
   .floor button { font-size: 0; padding: 0; }
   .floor button[aria-current] { flex: 6; font-size: var(--t-sm); }
