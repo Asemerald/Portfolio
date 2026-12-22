@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Go Kaboom! | Thomas Druesne</title>
-  <meta name="description" content="Go Kaboom!, a game made in Unity and released on Steam, with a modding pipeline open to the community.">
+  <meta name="description" content="Go Kaboom!, a couch party game made in Unity where up to four mortars fight it out. Demo on Steam.">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -39,20 +39,20 @@
       <div class="wrap">
         <a class="back" href="../index.html#work">All projects</a>
         <h1 class="vt-gokaboom">Go Kaboom!</h1>
-        <p class="pitch">A game made in Unity and released on Steam, with a modding pipeline open to the community.</p>
+        <p class="pitch">A couch party game for two to four players, made in Unity: aim your mortar, blow up your friends, then race them to the next upgrade. The demo is on Steam.</p>
         <dl class="facts">
-          <div><dt>Role</dt><dd>Game programmer</dd></div>
+          <div><dt>Role</dt><dd>Gameplay and UI programmer</dd></div>
           <div><dt>Engine</dt><dd>Unity, C#</dd></div>
-          <div><dt>Platform</dt><dd>Steam</dd></div>
-          <!-- <div><dt>Team</dt><dd>…</dd></div> -->
-          <!-- <div><dt>Play</dt><dd><a href="…">Steam page</a></dd></div> -->
+          <div><dt>Genre</dt><dd>Local versus, twin-stick shooter</dd></div>
+          <div><dt>Studio</dt><dd>Gunpowder Studio, student team of 10 at Rubika</dd></div>
+          <div><dt>Play</dt><dd><a href="https://store.steampowered.com/app/4916100/GoKaboom/">Demo on Steam</a></dd></div>
         </dl>
       </div>
     </section>
 
     <section class="trailer">
       <div class="wrap">
-        <figure class="media" data-label="Go Kaboom! trailer" data-youtube="" data-video="" data-image="">
+        <figure class="media" data-label="Go Kaboom! trailer" data-youtube="rfi0IFYH2wA" data-poster="../assets/media/go-kaboom/poster-trailer.jpg">
           <div class="media-frame"></div>
         </figure>
       </div>
@@ -63,8 +63,8 @@
         <div class="case">
           <h2>Overview</h2>
           <div class="case-body">
-            <p>Go Kaboom! is released on Steam. Besides gameplay programming, I designed the architecture that lets the community make mods, and the pipeline that ships the game.</p>
-
+            <p>A match alternates two phases. In combat, everyone lobs shells at each other across a tropical arena. In the race, players run for the augments that change how their mortar behaves, and the winner of the last fight goes without one.</p>
+            <p>Besides gameplay and UI programming, I designed the architecture that lets the community make mods, and the pipeline that ships the game to Steam.</p>
           </div>
         </div>
 
@@ -73,43 +73,35 @@
           <div class="case-body">
           <article class="system">
             <div>
+              <h3>Gameplay and UI programming</h3>
+              <p>Generalist gameplay and UI programming across the game.</p>
+              <ul class="tags"><li>Unity</li><li>C#</li></ul>
+            </div>
+            <figure class="media" data-label="Combat phase, four players" data-image="../assets/media/go-kaboom/gameplay-docks.jpg">
+              <div class="media-frame"></div>
+              <figcaption>Combat phase, four players</figcaption>
+            </figure>
+          </article>
+          <article class="system system--text">
+            <div>
               <h3>Modding architecture</h3>
               <p>The game's architecture and a modding pipeline open to the community.</p>
               <ul class="tags"><li>Architecture</li><li>Modding</li></ul>
             </div>
-            <figure class="media" data-label="Clip: a community mod" data-youtube="" data-video="" data-image="">
-              <div class="media-frame"></div>
-            </figure>
           </article>
-          <article class="system">
+          <article class="system system--text">
             <div>
               <h3>From version control to Steam</h3>
               <p>A CI/CD pipeline that goes from version control to the Steam upload.</p>
               <ul class="tags"><li>CI/CD</li><li>Steam</li></ul>
             </div>
-            <figure class="media" data-label="Screenshot: build pipeline" data-youtube="" data-video="" data-image="">
-              <div class="media-frame"></div>
-            </figure>
           </article>
-          <article class="system">
+          <article class="system system--text">
             <div>
               <h3>Steamworks integration</h3>
               <p>Steamworks API integration.</p>
               <ul class="tags"><li>Steamworks</li></ul>
             </div>
-            <figure class="media" data-label="Screenshot: Steam features" data-youtube="" data-video="" data-image="">
-              <div class="media-frame"></div>
-            </figure>
-          </article>
-          <article class="system">
-            <div>
-              <h3>Gameplay programming</h3>
-              <p>Generalist gameplay programming across the game.</p>
-              <ul class="tags"><li>Unity</li><li>C#</li></ul>
-            </div>
-            <figure class="media" data-label="Gameplay clip" data-youtube="" data-video="" data-image="">
-              <div class="media-frame"></div>
-            </figure>
           </article>
           </div>
         </div>
@@ -117,11 +109,21 @@
         <div class="case">
           <h2>Gallery</h2>
           <div class="gallery">
-          <figure class="media" data-label="Gameplay clip" data-youtube="" data-video="" data-image="">
+          <figure class="media" data-label="Race phase: first come, first served" data-image="../assets/media/go-kaboom/augment-race.jpg">
             <div class="media-frame"></div>
+            <figcaption>Race phase: first come, first served</figcaption>
           </figure>
-          <figure class="media" data-label="Gameplay clip" data-youtube="" data-video="" data-image="">
+          <figure class="media" data-label="Augments change the mortar&#39;s stats" data-image="../assets/media/go-kaboom/augment-cards.jpg">
             <div class="media-frame"></div>
+            <figcaption>Augments change the mortar&#39;s stats</figcaption>
+          </figure>
+          <figure class="media" data-label="Combat on the beach map" data-image="../assets/media/go-kaboom/gameplay-beach.jpg">
+            <div class="media-frame"></div>
+            <figcaption>Combat on the beach map</figcaption>
+          </figure>
+          <figure class="media" data-label="Combat at night" data-image="../assets/media/go-kaboom/gameplay-storm.jpg">
+            <div class="media-frame"></div>
+            <figcaption>Combat at night</figcaption>
           </figure>
           </div>
         </div>
