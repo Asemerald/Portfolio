@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Crownicles | Thomas Druesne</title>
-  <meta name="description" content="Crownicles, an open source RPG Discord bot. Contributions by Thomas Druesne.">
+  <meta name="description" content="Crownicles, an open source medieval RPG played on Discord. Contributions by Thomas Druesne.">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -42,17 +42,17 @@
         <p class="pitch">An open source RPG played on Discord. I contributed features and QA from 2021 to 2025.</p>
         <dl class="facts">
           <div><dt>Role</dt><dd>Open source contributor</dd></div>
-          <div><dt>Stack</dt><dd>Node.js</dd></div>
+          <div><dt>Stack</dt><dd>Node.js, discord.js, Sequelize</dd></div>
           <div><dt>Years</dt><dd>2021 to 2025</dd></div>
-          <div><dt>Website</dt><dd><a href="https://crownicles.com">crownicles.com</a></dd></div>
-
+          <div><dt>Website</dt><dd><a href="https://crownicles.com/en/">crownicles.com</a></dd></div>
+          <div><dt>Code</dt><dd><a href="https://github.com/Crownicles/Crownicles/pulls?q=is%3Apr+author%3AAsemerald">My pull requests</a></dd></div>
         </dl>
       </div>
     </section>
 
     <section class="trailer">
       <div class="wrap">
-        <figure class="media" data-label="Crownicles trailer" data-youtube="" data-video="" data-image="">
+        <figure class="media" data-label="Crownicles trailer" data-youtube="c9sCnmBnnvc" data-poster="../assets/media/crownicles/poster-trailer.webp">
           <div class="media-frame"></div>
         </figure>
       </div>
@@ -63,9 +63,8 @@
         <div class="case">
           <h2>Overview</h2>
           <div class="case-body">
-            <p>Crownicles is an RPG Discord bot with more than 23,000 players, built by a team of 61 contributors.</p>
-            <p>Production runs through GitHub issues and pull requests, like a professional team.</p>
-
+            <p>Crownicles is a medieval text RPG with more than 23,000 players, built by a team of 61 contributors. Your character travels for hours, and each stop brings an event where you choose what happens next.</p>
+            <p>Production runs through GitHub issues and pull requests, like a professional team. The game has since been rewritten in TypeScript, and the features below are still in it.</p>
           </div>
         </div>
 
@@ -74,23 +73,35 @@
           <div class="case-body">
           <article class="system">
             <div>
-              <h3>Inventory and pet features</h3>
-              <p>I shipped new inventory and pet features.</p>
-              <ul class="tags"><li>Node.js</li><li>Features</li></ul>
+              <h3>Bailing a friend out of jail</h3>
+              <p>The unlock command lets a player pay to free someone who is locked up. It checks that the target is really in jail and that the payer can afford it, asks for confirmation, then takes the money and releases the prisoner.</p>
+              <ul class="tags"><li>Node.js</li><li>discord.js</li></ul>
             </div>
-            <figure class="media" data-label="Screenshot: the features in Discord" data-youtube="" data-video="" data-image="">
+            <figure class="media" data-label="My pull request for the unlock command" data-image="../assets/media/crownicles/pr-unlock.jpg">
               <div class="media-frame"></div>
+              <figcaption>My pull request for the unlock command</figcaption>
             </figure>
           </article>
-          <article class="system">
+          <article class="system system--text">
+            <div>
+              <h3>Pet and guild rules</h3>
+              <p>Feisty pets can no longer be sold, traded or transferred, and setting one free costs money. Freeing a pet can also earn the guild some meat. I added a daily guild reward that moves every member forward in time, too.</p>
+              <ul class="tags"><li>Game rules</li><li>Economy</li></ul>
+            </div>
+          </article>
+          <article class="system system--text">
+            <div>
+              <h3>Story events</h3>
+              <p>I wrote four branching events: a cave to explore, an alchemist looking for a guinea pig, a river and a crossroads. Each choice leads to several possible outcomes that change health, money or travel time.</p>
+              <ul class="tags"><li>Writing</li><li>JSON</li></ul>
+            </div>
+          </article>
+          <article class="system system--text">
             <div>
               <h3>QA and code review</h3>
               <p>I tested other developers' features before they shipped, through GitHub issues and pull requests.</p>
               <ul class="tags"><li>QA</li><li>GitHub</li></ul>
             </div>
-            <figure class="media" data-label="Screenshot: a pull request" data-youtube="" data-video="" data-image="">
-              <div class="media-frame"></div>
-            </figure>
           </article>
           </div>
         </div>
@@ -98,11 +109,13 @@
         <div class="case">
           <h2>Gallery</h2>
           <div class="gallery">
-          <figure class="media" data-label="Screenshot" data-youtube="" data-video="" data-image="">
+          <figure class="media" data-label="The playable demo on crownicles.com" data-image="../assets/media/crownicles/playable-demo.jpg">
             <div class="media-frame"></div>
+            <figcaption>The playable demo on crownicles.com</figcaption>
           </figure>
-          <figure class="media" data-label="Screenshot" data-youtube="" data-video="" data-image="">
+          <figure class="media" data-label="The kingdom map" data-image="../assets/media/crownicles/kingdom-map.webp">
             <div class="media-frame"></div>
+            <figcaption>The kingdom map</figcaption>
           </figure>
           </div>
         </div>
