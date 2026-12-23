@@ -144,7 +144,7 @@ p { margin: 0 0 1em; }
 .is-pinned .scene--intro .scene-body { margin-top: clamp(1rem, 3.5vh, 2.25rem); }
 @media (min-width: 901px) {
   /* As wide as the games column (23 parts out of 94), so both line up. */
-  .intro-facts { position: absolute; margin: 0; right: var(--gutter); width: calc((min(100vw, var(--max)) - 2 * var(--gutter) - 2 * var(--gap)) * 23 / 94); }
+  .intro-facts { position: absolute; margin: 0; right: var(--gutter); min-width: max-content; width: calc((min(100vw, var(--max)) - 2 * var(--gutter) - 2 * var(--gap)) * 23 / 94); }
   .stage:not(.is-pinned) .intro-facts { top: calc(clamp(3rem, 8vh, 5rem) + min(6.4vw, 5.6rem) * 1.02); }
   .is-pinned .intro-facts { top: calc(clamp(1.25rem, 4vh, 3.5rem) + min(6.4vw, 15vh, 5.6rem) * 1.02); }
 }
@@ -203,8 +203,8 @@ p { margin: 0 0 1em; }
 }
 @keyframes jolt { 25% { translate: -4px 3px; } 50% { translate: 3px -2px; } 75% { translate: -2px 0; } }
 @media (prefers-reduced-motion: reduce) { .medal::after { display: none; } }
-.availability { font-size: var(--t-sm); color: var(--mute); display: flex; align-items: center; gap: .6rem; margin: 0; }
-.availability::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 25%, transparent); }
+.availability { font-size: 1.125rem; font-weight: 700; color: var(--ink); display: flex; align-items: center; gap: .6rem; margin: 0; }
+.availability::before { content: ""; flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 25%, transparent); }
 .systems { list-style: none; padding: 0; margin: 1.25rem 0 1.75rem; display: grid; gap: .4rem; }
 .systems li { padding-left: 1.25rem; position: relative; }
 .systems li::before { content: ""; position: absolute; left: 0; top: .7em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
