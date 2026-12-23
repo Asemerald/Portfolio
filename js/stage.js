@@ -54,7 +54,8 @@
   /* ---- Measuring ------------------------------------------------------- */
   let step = 0;      // scroll distance of one transition, in px
   let starts = [];   // per scene: scroll distance at which it arrives
-  let extra = [];    // per scene: how much taller than the screen it is
+  let extra = [];    // per scene: scroll during which it stays put
+  let overflow = []; // per scene: how much taller than the screen it is
   let titles = [];   // per scene: list of { char, x, y, size, accent }
 
   const topOf = (i) => stage.offsetTop - 72 + starts[i];
@@ -87,11 +88,14 @@
 
     // "extra" is scroll during which a scene stays put. Every project gets a
     // pause, so a quick scroll does not fly past it (BREACH uses it to flip).
-    // A text scene that does not fit gets just enough to pan through it.
-    extra = scenes.map((s) => {
-      if (s.querySelector(".scene-media")) return Math.round(step * 0.5);
+    // A scene that does not fit gets at least enough to pan through it.
+    overflow = scenes.map((s) => {
       const pan = s.querySelector(".scene-pan");
       return pan ? Math.max(0, pan.offsetHeight - pan.parentElement.clientHeight) : 0;
+    });
+    extra = scenes.map((s, i) => {
+      const pause = s.querySelector(".scene-media, .side-media") ? Math.round(step * 0.5) : 0;
+      return Math.max(pause, overflow[i]);
     });
     starts = [0];
     for (let i = 1; i <= last; i++) starts[i] = starts[i - 1] + extra[i - 1] + step;
@@ -214,7 +218,7 @@
     const active = Math.round(pos);
     const y = scrollY - topOf(0);
     scenes.forEach((scene, i) => {
-      if (extra[i]) scene.style.setProperty("--pan", `${-clamp(y - starts[i], 0, extra[i])}px`);
+      scene.style.setProperty("--pan", `${-clamp(y - starts[i], 0, overflow[i])}px`);
       const o = smooth(clamp(1 - (Math.abs(pos - i) - 0.08) / 0.42));
       scene.style.setProperty("--o", o.toFixed(3));
       scene.style.setProperty("--dir", pos < i ? 1 : -1);

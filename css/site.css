@@ -119,6 +119,17 @@ p { margin: 0 0 1em; }
 .link-arrow--alt { margin-left: 1.5rem; border-bottom-color: var(--line); }
 .scene-media { display: block; text-decoration: none; }
 
+/* ---------- Side projects ----------------------------------------------- */
+/* One row per project: picture on the left, text on the right. */
+.side { display: grid; grid-template-columns: auto 1fr; gap: clamp(1.25rem, 3vw, 3rem); align-items: center; }
+.side + .side { margin-top: clamp(1rem, 2.5vh, 2rem); padding-top: clamp(1rem, 2.5vh, 2rem); border-top: 1px solid var(--line); }
+.side-media { display: block; width: clamp(220px, 32vw, 420px); }
+.side h3 { font-size: var(--t-h3); }
+.side .role { margin: .35rem 0 .5rem; }
+.side-text > p { max-width: 44em; margin-bottom: .75rem; }
+/* Keeps the top of a picture that is taller than its frame. */
+.media--top img { object-position: top; }
+
 /* ---------- Award medals ------------------------------------------------ */
 /* Two medals pinned on a trailer. They are visible by default; when motion
    is allowed they wait for .is-stamped (added by JS) to slam onto the clip. */
@@ -185,7 +196,7 @@ p { margin: 0 0 1em; }
 .is-pinned .scene-body > * { opacity: var(--o); }
 .is-pinned .scene-text, .is-pinned .scene--intro .scene-body > * { transform: translateY(calc((1 - var(--o)) * var(--dir) * 48px)); }
 /* The media is revealed by a wipe that rises from the floor. */
-.is-pinned .scene-media { clip-path: inset(calc((1 - var(--o)) * 100%) 0 0 0); }
+.is-pinned .scene-media, .is-pinned .side-media { clip-path: inset(calc((1 - var(--o)) * 100%) 0 0 0); }
 /* While leaving for a project page, show the real heading so the browser's
    view transition has something to morph. */
 .is-pinned.is-leaving .scene.is-active .scene-title { opacity: 1; }
@@ -195,6 +206,8 @@ p { margin: 0 0 1em; }
    and shrink the three-line contact title. */
 @media (min-width: 901px) {
   .is-pinned .scene-media, .is-pinned .awards-host { width: 100%; max-width: calc((100svh - 236px - 14vh) * 16 / 9); }
+  /* two rows share the height, so each picture gets half of it */
+  .is-pinned .side-media { width: min(38vw, 560px, calc((100svh - 290px - 14vh) / 2 * 16 / 9)); }
 }
 .is-pinned .scene--contact .scene-title { font-size: min(8.5vw, 11vh, 7rem); }
 
@@ -334,7 +347,8 @@ p { margin: 0 0 1em; }
 
 /* ---------- Responsive -------------------------------------------------- */
 @media (max-width: 900px) {
-  .scene-body { grid-template-columns: 1fr; }
+  .scene-body, .side { grid-template-columns: 1fr; }
+  .side-media { width: 100%; }
   .is-pinned .scene:not(.scene--intro) .scene-body { display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch; gap: 1rem; }
   .is-pinned .scene-media, .is-pinned .awards-host { order: -1; }
   .medals { top: 6px; right: 6px; gap: 4px; }
