@@ -56,7 +56,7 @@
   let starts = [];   // per scene: scroll distance at which it arrives
   let extra = [];    // per scene: scroll during which it stays put
   let overflow = []; // per scene: how much taller than the screen it is
-  let titles = [];   // per scene: list of { char, x, y, size, accent }
+  let titles = [];   // per scene: list of { char, x, y, size, font, accent }
 
   const topOf = (i) => stage.offsetTop - 72 + starts[i];
 
@@ -65,6 +65,8 @@
   function readLetters(title) {
     const origin = view.getBoundingClientRect();
     const size = parseFloat(getComputedStyle(title).fontSize);
+    // The title's own font class ("type-breach"...), empty for the site font.
+    const font = [...title.classList].find((c) => c.startsWith("type-")) ?? "";
     const walker = document.createTreeWalker(title, NodeFilter.SHOW_TEXT);
     const range = document.createRange();
     const out = [];
@@ -75,7 +77,10 @@
         range.setStart(node, i);
         range.setEnd(node, i + 1);
         const r = range.getBoundingClientRect();
-        out.push({ char: node.data[i], x: r.left - origin.left, y: r.top - origin.top, size, accent });
+        // Fonts leave different amounts of space above and below their letters,
+        // so line up the middles: a flying letter's box is exactly "size" tall.
+        const y = r.top + r.height / 2 - size / 2 - origin.top;
+        out.push({ char: node.data[i], x: r.left - origin.left, y, size, font, accent });
       }
     }
     return out;
@@ -122,11 +127,12 @@
   }
 
   let used = 0;
-  function draw({ char, x, y, size, accent, rotate = 0, squash = 1, opacity = 1 }) {
+  function draw({ char, x, y, size, font, accent, rotate = 0, squash = 1, opacity = 1 }) {
     const el = pool[used++];
     const inner = el.firstChild;
     if (inner.textContent !== char) inner.textContent = char;
-    el.classList.toggle("is-accent", !!accent);
+    const look = `glyph ${font}${accent ? " is-accent" : ""}`;
+    if (el.className !== look) el.className = look;
     el.style.visibility = opacity > 0.01 ? "visible" : "hidden";
     el.style.opacity = opacity;
     const k = size / 200; // the span is 200px, scale it down to the target
@@ -151,6 +157,7 @@
       const second = local > 0.5; // swap the character mid-flight
       draw({
         char: second ? b.char : a.char,
+        font: second ? b.font : a.font, // the font changes with the character
         x: lerp(a.x, b.x, local),
         y: lerp(a.y, b.y, local) + Math.sin(Math.PI * local) * 60, // arc
         size: lerp(a.size, b.size, local),

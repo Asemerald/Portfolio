@@ -220,7 +220,7 @@ p { margin: 0 0 1em; }
 /* Flying letters. JS sets the transform on the outer span, the inner one
    holds the gravity rotation (--r) and the entrance animation. */
 .is-pinned .glyphs { display: block; position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
-.glyph { position: absolute; top: 0; left: 0; transform-origin: 0 0; font-family: var(--font-display); font-size: 200px; font-weight: 900; font-stretch: 125%; line-height: normal; white-space: pre; }
+.glyph { position: absolute; top: 0; left: 0; transform-origin: 0 0; font-family: var(--font-display); font-size: 200px; font-weight: 900; font-stretch: 125%; line-height: 1; white-space: pre; }
 .glyph > span { display: inline-block; transform: rotate(var(--r, 0deg)); }
 .glyph.is-accent { color: var(--accent); }
 /* The BREACH title is clickable only on its own text, not the whole row. */
@@ -336,6 +336,24 @@ p { margin: 0 0 1em; }
 .next-project span { color: var(--mute); }
 .next-project h2 { font-size: var(--t-h1); line-height: .95; transition: color .25s; }
 .next-project:hover h2 { color: var(--accent); }
+
+/* ---------- Title fonts -------------------------------------------------- */
+/* Each game's title uses the title font of its pitch deck, or the closest
+   open one when the original may not be served on the web. The letters that
+   fly around on the home page get the same class (js/stage.js).
+     Out of Stock!  Coiny, from its art deck
+     Go Kaboom!     Berlin Sans when the visitor has it (it comes with Office),
+                    otherwise Paytone One
+     BREACH         Dela Gothic One, close to C800
+     Override       Orbitron, close to Arame, which only has capitals */
+@font-face { font-family: "Berlin Sans Local"; src: local("Berlin Sans FB Demi Bold"), local("BerlinSansFBDemi-Bold"); }
+.type-breach, .type-outofstock, .type-override, .type-gokaboom { font-weight: 400; font-stretch: normal; letter-spacing: 0; }
+.type-breach     { font-family: "Dela Gothic One", var(--font-display); }
+.type-outofstock { font-family: "Coiny", var(--font-display); }
+.type-override   { font-family: "Orbitron", var(--font-display); font-weight: 700; }
+.type-gokaboom   { font-family: "Berlin Sans Local", "Paytone One", var(--font-display); }
+/* The wide capitals need a smaller minimum to fit a 320px phone. */
+.project-hero .type-override, .next-project .type-override { font-size: clamp(2.75rem, 10.5vw, 9.5rem); }
 
 /* Shared element names for the home → project morph */
 .vt-breach    { view-transition-name: title-breach; }
