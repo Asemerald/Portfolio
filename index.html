@@ -34,23 +34,50 @@
          See js/stage.js for how it works. -->
     <section class="stage" data-stage>
       <div class="stage-view">
+        <span class="stage-anchor" id="about"></span>
+
         <article class="scene scene--intro" data-scene="Intro">
           <h1 class="scene-title intro-title" data-title>
-            <span class="line">Gameplay</span>
-            <span class="line">&amp; <span data-accent>network</span></span>
+            <span class="line">Gameplay &amp; <span data-accent>network</span></span>
             <span class="line">programmer</span>
           </h1>
-          <div class="scene-body">
-            <div>
-              <p class="lead">I make sure what players see on their screen is what the server decided. Lead game programmer on BREACH, a competitive online FPS in Unreal Engine&nbsp;5.</p>
-              <div class="actions">
-                <a class="btn btn--primary" href="#work">See my work</a>
-                <a class="btn" href="#contact">Get in touch</a>
+          <ul class="intro-facts">
+            <li>Unreal Engine, Unity, C++, C#</li>
+            <li>Two student game awards in 2025</li>
+            <li class="availability">Available from June 2027</li>
+          </ul>
+          <div class="scene-body scene-body--flow">
+            <div class="scene-pan intro-card">
+              <div class="portrait"><img src="assets/media/portrait.jpg" alt="Portrait of Thomas Druesne" width="640" height="726"></div>
+              <div class="intro-text">
+                <p class="intro-name">Thomas Druesne</p>
+                <p class="bio">Master's student in Game Programming &amp; Management at Rubika. I build gameplay systems in Unreal Engine&nbsp;5 with C++ and Blueprints, with a strong focus on 3C and game feel. As Lead Game Programmer on BREACH, I focus on the netcode, the dedicated servers and builds, and the telemetry tools designers use to tune the game. My network background means my features ship replicated, server-authoritative and profiled.</p>
+                <div class="actions">
+                  <a class="btn btn--primary" href="#work">See my work</a>
+                  <a class="btn" href="#contact">Get in touch</a>
+                </div>
               </div>
-            </div>
-            <div>
-              <p class="availability">Available from June 2027</p>
-              <p class="scroll-cue" aria-hidden="true">Scroll to play</p>
+              <!-- Shortcuts to three games, hidden on phones -->
+              <div class="tiles">
+                <a class="tile" href="projects/breach.html">
+                  <figure class="media" data-label="BREACH" data-video="assets/media/breach/hero-loop.mp4" data-poster="assets/media/breach/poster-hero.jpg" data-autoplay>
+                    <div class="media-frame"></div>
+                  </figure>
+                  <span class="tile-name type-breach">BREACH</span>
+                </a>
+                <a class="tile" href="projects/out-of-stock.html">
+                  <figure class="media" data-label="Out of Stock!" data-image="assets/media/out-of-stock/poster-trailer.jpg">
+                    <div class="media-frame"></div>
+                  </figure>
+                  <span class="tile-name type-outofstock">Out of Stock!</span>
+                </a>
+                <a class="tile" href="projects/go-kaboom.html">
+                  <figure class="media" data-label="Go Kaboom!" data-image="assets/media/go-kaboom/poster-trailer.jpg">
+                    <div class="media-frame"></div>
+                  </figure>
+                  <span class="tile-name type-gokaboom">Go Kaboom!</span>
+                </a>
+              </div>
             </div>
           </div>
         </article>
@@ -179,20 +206,6 @@
                   <a class="link-arrow" href="projects/crownicles.html">Read the breakdown</a>
                 </div>
               </article>
-            </div>
-          </div>
-        </article>
-
-        <span class="stage-anchor" id="about"></span>
-
-        <article class="scene scene--about" data-scene="About">
-          <h2 class="scene-title" data-title>About</h2>
-          <div class="scene-body scene-body--flow">
-            <div class="scene-pan">
-              <div class="intro">
-            <p>I build gameplay systems in Unreal Engine 5 with C++ and Blueprints, with a strong focus on 3C and game feel.</p>
-            <p>My network background means my features ship replicated, server-authoritative and profiled. I am finishing a master's in Game Programming &amp; Management at Rubika and I'm looking for a gameplay or network programmer role from June 2027.</p>
-          </div>
             </div>
           </div>
         </article>

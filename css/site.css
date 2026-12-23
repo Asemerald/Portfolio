@@ -104,20 +104,50 @@ p { margin: 0 0 1em; }
 .stage { position: relative; }
 .stage-anchor { display: block; scroll-margin-top: 72px; }
 .is-pinned .stage-anchor { position: absolute; top: 0; }
-.stage:not(.is-pinned) .scroll-cue { display: none; }
 .scene { width: 100%; max-width: var(--max); margin-inline: auto; padding: clamp(3rem, 8vh, 5rem) var(--gutter); }
 .scene + .scene { border-top: 1px solid var(--line); }
 .scene-title { font-size: clamp(2.25rem, 8.5vw, 7.5rem); font-weight: 900; font-stretch: 125%; line-height: .9; letter-spacing: -0.035em; }
-.intro-title { font-size: clamp(2rem, 10.5vw, 9.5rem); line-height: .86; }
+.intro-title { font-size: clamp(1.75rem, 6.4vw, 5.6rem); line-height: .86; }
 .intro-title .line { display: block; }
 .scene-body { display: grid; grid-template-columns: 1fr 1.3fr; gap: clamp(2rem, 4vw, 4rem); align-items: center; margin-top: 2.5rem; }
-.scene--intro .scene-body { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; }
-.scene .lead { font-size: var(--t-lead); color: var(--mute); max-width: 32em; margin: 0; }
 .scene .actions { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1.5rem; }
 .scene .role { color: var(--accent); margin-bottom: 1rem; }
 .scene .scene-text > p { max-width: 32em; }
 .link-arrow--alt { margin-left: 1.5rem; border-bottom-color: var(--line); }
 .scene-media { display: block; text-decoration: none; }
+
+/* ---------- Intro ------------------------------------------------------- */
+/* Three columns of the same height: portrait, bio, shortcuts to the games. */
+.scene--intro { position: relative; --gap: clamp(1.5rem, 3vw, 3rem); }
+.intro-card { display: grid; grid-template-columns: 30fr 41fr 23fr; gap: var(--gap); }
+.portrait { position: relative; min-height: 340px; border: 2px solid var(--ink); }
+/* Out of the flow, so the picture never decides the height of the row. */
+.portrait img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.intro-text { display: flex; flex-direction: column; gap: 1rem; }
+.intro-name { font-family: var(--font-display); font-weight: 800; font-stretch: 115%; font-size: clamp(1.25rem, 2.2vw, 2rem); line-height: 1; margin: 0; }
+.bio { margin: 0; font-size: clamp(1rem, 2.35vh, 1.5rem); line-height: 1.5; }
+.scene--intro .actions { margin: auto 0 0; }
+/* The space the second line of the title leaves on its right. */
+.intro-facts { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; gap: .2rem; font-size: var(--t-sm); line-height: 1.4; color: var(--mute); }
+.tiles { display: grid; gap: .75rem; }
+.tile { position: relative; display: block; min-height: 84px; overflow: hidden; border: 2px solid var(--ink); text-decoration: none; }
+.tile .media-frame { position: absolute; inset: 0; aspect-ratio: auto; border: 0; }
+.tile .media-frame > * { transition: scale .4s var(--ease-out); }
+.tile:hover .media-frame > * { scale: 1.06; }
+.tile-name { position: absolute; left: 0; bottom: 0; padding: .3rem .6rem; background: var(--ink); color: var(--bg); font-size: var(--t-sm); line-height: 1.2; }
+.tile:hover .tile-name { background: var(--accent); }
+/* The card fills the screen down to the floor. If its text needs more room
+   than that, it grows and pans like the other text scenes. */
+.is-pinned .intro-card { min-height: 100%; }
+.is-pinned .portrait, .is-pinned .tile { min-height: 0; }
+.is-pinned .intro-facts { opacity: var(--o); }
+.is-pinned .scene--intro .scene-body { margin-top: clamp(1rem, 3.5vh, 2.25rem); }
+@media (min-width: 901px) {
+  /* As wide as the games column (23 parts out of 94), so both line up. */
+  .intro-facts { position: absolute; margin: 0; right: var(--gutter); width: calc((min(100vw, var(--max)) - 2 * var(--gutter) - 2 * var(--gap)) * 23 / 94); }
+  .stage:not(.is-pinned) .intro-facts { top: calc(clamp(3rem, 8vh, 5rem) + min(6.4vw, 5.6rem) * 1.02); }
+  .is-pinned .intro-facts { top: calc(clamp(1.25rem, 4vh, 3.5rem) + min(6.4vw, 15vh, 5.6rem) * 1.02); }
+}
 
 /* ---------- Side projects ----------------------------------------------- */
 /* One row per project: picture on the left, text on the right. */
@@ -175,7 +205,6 @@ p { margin: 0 0 1em; }
 @media (prefers-reduced-motion: reduce) { .medal::after { display: none; } }
 .availability { font-size: var(--t-sm); color: var(--mute); display: flex; align-items: center; gap: .6rem; margin: 0; }
 .availability::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 25%, transparent); }
-.scroll-cue { font-size: var(--t-sm); color: var(--mute); margin: 0; }
 .systems { list-style: none; padding: 0; margin: 1.25rem 0 1.75rem; display: grid; gap: .4rem; }
 .systems li { padding-left: 1.25rem; position: relative; }
 .systems li::before { content: ""; position: absolute; left: 0; top: .7em; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
@@ -189,9 +218,8 @@ p { margin: 0 0 1em; }
 .is-pinned .scene.is-live { visibility: visible; }
 .is-pinned .scene.is-active { pointer-events: auto; }
 .is-pinned .scene-title { font-size: min(8.5vw, 14vh, 7.5rem); opacity: 0; }
-.is-pinned .intro-title { font-size: min(10.5vw, 17vh, 9.5rem); }
+.is-pinned .intro-title { font-size: min(6.4vw, 15vh, 5.6rem); }
 .is-pinned .scene-body { flex: 1; min-height: 0; margin-top: clamp(1rem, 3vh, 2.5rem); }
-.is-pinned .scene--intro .scene-body { align-content: end; }
 /* --o is the scene's presence, 0 to 1, written by JS each frame. */
 .is-pinned .scene-body > * { opacity: var(--o); }
 .is-pinned .scene-text, .is-pinned .scene--intro .scene-body > * { transform: translateY(calc((1 - var(--o)) * var(--dir) * 48px)); }
@@ -211,7 +239,7 @@ p { margin: 0 0 1em; }
 }
 .is-pinned .scene--contact .scene-title { font-size: min(8.5vw, 11vh, 7rem); }
 
-/* Text scenes (About to Contact). If one is taller than the screen, it pans
+/* Text scenes (the intro, then Skills to Contact). If one is taller than the screen, it pans
    inside its own box while you keep scrolling (--pan, set by JS). */
 .scene-body--flow { display: block; }
 .is-pinned .scene-body--flow { overflow: hidden; }
@@ -244,9 +272,7 @@ p { margin: 0 0 1em; }
 .section-head h2 { font-size: var(--t-h2); }
 .section-head p { color: var(--mute); max-width: 28em; margin: 0; }
 
-/* ---------- About & skills ---------------------------------------------- */
-.scene--about .intro { font-size: var(--t-lead); line-height: 1.55; max-width: 36em; }
-.scene--about .intro p:not(:first-child) { color: var(--mute); font-size: var(--t-base); }
+/* ---------- Skills ------------------------------------------------------ */
 .skills { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; }
 .skills h3 { font-family: var(--font-body); font-size: var(--t-base); font-weight: 500; color: var(--mute); margin-bottom: .75rem; letter-spacing: 0; }
 .skills ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .35rem; }
@@ -364,8 +390,21 @@ p { margin: 0 0 1em; }
 ::view-transition-group(*) { animation-duration: .5s; animation-timing-function: var(--ease-out); }
 
 /* ---------- Responsive -------------------------------------------------- */
+@media (min-width: 901px) and (max-height: 720px) {
+  .bio { line-height: 1.45; }
+  .scene--intro .btn { padding: .6rem 1.1rem; }
+}
 @media (max-width: 900px) {
   .scene-body, .side { grid-template-columns: 1fr; }
+  /* The name sits next to a smaller portrait, the bio takes the full width.
+     "contents" removes the text wrapper so its children join this grid. */
+  .intro-card { grid-template-columns: 38fr 62fr; grid-template-rows: auto auto auto 1fr; gap: 1rem; }
+  .intro-text { display: contents; }
+  .portrait { min-height: 0; max-width: 200px; aspect-ratio: 640 / 726; }
+  .intro-name { align-self: end; }
+  .bio, .scene--intro .actions, .tiles { grid-column: 1 / -1; }
+  .bio { font-size: 1rem; }
+  .tiles { grid-template-columns: repeat(3, 1fr); min-height: 130px; }
   .side-media { width: 100%; }
   .is-pinned .scene:not(.scene--intro) .scene-body { display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch; gap: 1rem; }
   .is-pinned .scene-media, .is-pinned .awards-host { order: -1; }
@@ -382,6 +421,8 @@ p { margin: 0 0 1em; }
   .gallery--dense { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 560px) {
+  .intro-title, .is-pinned .intro-title { font-size: 9vw; }
+  .tiles, .intro-facts li:not(.availability) { display: none; }
   .nav { gap: 1.1rem; font-size: var(--t-sm); }
   .brand { font-size: var(--t-sm); }
   .skills { grid-template-columns: repeat(2, 1fr); gap: 1.25rem 1rem; font-size: var(--t-sm); }
