@@ -152,15 +152,16 @@ p { margin: 0 0 1em; }
 }
 
 /* ---------- Side projects ----------------------------------------------- */
-/* One row per project: picture on the left, text on the right. */
-.side { display: grid; grid-template-columns: auto 1fr; gap: clamp(1.25rem, 3vw, 3rem); align-items: center; }
-.side + .side { margin-top: clamp(1rem, 2.5vh, 2rem); padding-top: clamp(1rem, 2.5vh, 2rem); border-top: 1px solid var(--line); }
-.side-media { display: block; width: clamp(220px, 32vw, 420px); }
+/* Three cards side by side, stacked on small screens: picture, then text. */
+.sides { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(1.5rem, 3vw, 3rem); }
+.side-media { display: block; margin-bottom: clamp(.75rem, 2vh, 1.5rem); }
 .side h3 { font-size: var(--t-h3); }
 .side .role { margin: .35rem 0 .5rem; }
-.side-text > p { max-width: 44em; margin-bottom: .75rem; }
+.side-text > p { margin-bottom: .75rem; }
 /* Keeps the top of a picture that is taller than its frame. */
 .media--top img { object-position: top; }
+/* Keeps the logo in view when the Crownicles picture is cropped. */
+.side .media:not(.media--top) img { object-position: 50% 30%; }
 
 /* ---------- Award medals ------------------------------------------------ */
 /* Two medals pinned on a trailer. They are visible by default; when motion
@@ -236,8 +237,8 @@ p { margin: 0 0 1em; }
    and shrink the three-line contact title. */
 @media (min-width: 901px) {
   .is-pinned .scene-media, .is-pinned .awards-host { width: 100%; max-width: calc((100svh - 236px - 14vh) * 16 / 9); }
-  /* two rows share the height, so each picture gets half of it */
-  .is-pinned .side-media { width: min(38vw, 560px, calc((100svh - 290px - 14vh) / 2 * 16 / 9)); }
+  /* the picture gives up some height so the text below it still fits */
+  .is-pinned .side .media-frame { aspect-ratio: auto; height: clamp(110px, calc(100svh - 430px - 14vh), 225px); }
 }
 .is-pinned .scene--contact .scene-title { font-size: min(8.5vw, 11vh, 7rem); }
 
@@ -397,7 +398,7 @@ p { margin: 0 0 1em; }
   .scene--intro .btn { padding: .6rem 1.1rem; }
 }
 @media (max-width: 900px) {
-  .scene-body, .side { grid-template-columns: 1fr; }
+  .scene-body, .sides { grid-template-columns: 1fr; }
   /* The name sits next to a smaller portrait, the bio takes the full width.
      "contents" removes the text wrapper so its children join this grid. */
   .intro-card { grid-template-columns: 38fr 62fr; grid-template-rows: auto auto auto 1fr; gap: 1rem; }
@@ -407,7 +408,6 @@ p { margin: 0 0 1em; }
   .bio, .scene--intro .actions, .tiles { grid-column: 1 / -1; }
   .bio { font-size: 1rem; }
   .tiles { grid-template-columns: repeat(3, 1fr); min-height: 130px; }
-  .side-media { width: 100%; }
   .is-pinned .scene:not(.scene--intro) .scene-body { display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch; gap: 1rem; }
   .is-pinned .scene-media, .is-pinned .awards-host { order: -1; }
   .medals { top: 6px; right: 6px; gap: 4px; }
