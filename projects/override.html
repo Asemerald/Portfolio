@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Override | Thomas Druesne</title>
-  <meta name="description" content="Override, an Unreal Engine project. Network and GPU performance optimization breakdown.">
+  <meta name="description" content="Override, a competitive 2v2v2 arena FPS in Unreal Engine. Network and GPU performance optimization.">
   <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -41,11 +41,12 @@
       <div class="wrap">
         <a class="back" href="../index.html#work">All projects</a>
         <h1 class="vt-override type-override">OVERRIDE</h1>
-        <p class="pitch">An Unreal Engine project where I was in charge of network and performance optimization.</p>
+        <p class="pitch">A competitive 2v2v2 arena FPS in Unreal Engine: grab the torch, light the braziers, and move the walls and floors of the arena to get there first. I worked on its optimization.</p>
         <dl class="facts">
           <div><dt>Role</dt><dd>Network and performance optimization</dd></div>
-          <div><dt>Engine</dt><dd>Unreal Engine</dd></div>
-          <!-- <div><dt>Team</dt><dd>…</dd></div> -->
+          <div><dt>Engine</dt><dd>Unreal Engine 5.6</dd></div>
+          <div><dt>Genre</dt><dd>Competitive arena FPS, 2v2v2 online</dd></div>
+          <div><dt>Studio</dt><dd>Aries Nine, student team of 15</dd></div>
           <!-- <div><dt>Year</dt><dd>…</dd></div> -->
         </dl>
       </div>
@@ -53,7 +54,7 @@
 
     <section class="trailer">
       <div class="wrap">
-        <figure class="media" data-label="Override trailer" data-youtube="" data-video="" data-image="">
+        <figure class="media" data-label="Override trailer" data-video="../assets/media/override/trailer.mp4" data-poster="../assets/media/override/poster-trailer.jpg">
           <div class="media-frame"></div>
         </figure>
       </div>
@@ -64,7 +65,8 @@
         <div class="case">
           <h2>Overview</h2>
           <div class="case-body">
-            <p>I audited Override's network and GPU performance across several hardware configurations, wrote reports for the team and implemented the optimizations.</p>
+            <p>Three duos race for a single torch. Whoever carries it can no longer shoot, becomes everyone's target, and has to reach a brazier to score. The arena itself is the main tool: players trigger modulations, walls and floors that move or rotate, to open a path, block a line of sight or launch themselves across the map.</p>
+            <p>The game was made by the Aries Nine team, and my part was optimization. I audited its network and GPU performance across several hardware configurations, wrote reports for the team and implemented the optimizations.</p>
             <!-- Results: uncomment and fill in with your measured numbers.
             <dl class="facts">
               <div><dt>Bandwidth</dt><dd>−[X] %</dd></div>
@@ -75,37 +77,28 @@
         </div>
 
         <div class="case">
-          <h2>What I built</h2>
+          <h2>What I did</h2>
           <div class="case-body">
-          <article class="system">
+          <article class="system system--text">
             <div>
               <h3>Network audit</h3>
               <p>Profiling of what the game sends over the network, to find and cut the replication cost that did not need to be there.</p>
               <ul class="tags"><li>Bandwidth</li><li>Replication</li></ul>
             </div>
-            <figure class="media" data-label="Screenshot: network profiler" data-youtube="" data-video="" data-image="">
-              <div class="media-frame"></div>
-            </figure>
           </article>
-          <article class="system">
+          <article class="system system--text">
             <div>
               <h3>GPU audit</h3>
               <p>Profiling of the rendering cost per frame to find the most expensive passes and reduce them.</p>
               <ul class="tags"><li>GPU</li><li>Profiling</li></ul>
             </div>
-            <figure class="media" data-label="Screenshot: GPU profiler" data-youtube="" data-video="" data-image="">
-              <div class="media-frame"></div>
-            </figure>
           </article>
-          <article class="system">
+          <article class="system system--text">
             <div>
               <h3>Reports across hardware</h3>
               <p>Results measured and compared on several hardware configurations, written up as reports for the team.</p>
               <ul class="tags"><li>Reports</li></ul>
             </div>
-            <figure class="media" data-label="Screenshot: performance report" data-youtube="" data-video="" data-image="">
-              <div class="media-frame"></div>
-            </figure>
           </article>
           </div>
         </div>
@@ -113,11 +106,29 @@
         <div class="case">
           <h2>Gallery</h2>
           <div class="gallery">
-          <figure class="media" data-label="Before and after" data-youtube="" data-video="" data-image="">
+          <figure class="media" data-label="Lighting a brazier to score" data-video="../assets/media/override/light-brazier.mp4" data-poster="../assets/media/override/poster-light-brazier.jpg" data-autoplay>
             <div class="media-frame"></div>
+            <figcaption>Lighting a brazier to score</figcaption>
           </figure>
-          <figure class="media" data-label="Before and after" data-youtube="" data-video="" data-image="">
+          <figure class="media" data-label="Launched by a modulation" data-video="../assets/media/override/propulsion.mp4" data-poster="../assets/media/override/poster-propulsion.jpg" data-autoplay>
             <div class="media-frame"></div>
+            <figcaption>Launched by a modulation</figcaption>
+          </figure>
+          <figure class="media" data-label="Shooting a modulation locks it" data-video="../assets/media/override/lock-modulation.mp4" data-poster="../assets/media/override/poster-lock-modulation.jpg" data-autoplay>
+            <div class="media-frame"></div>
+            <figcaption>Shooting a modulation locks it</figcaption>
+          </figure>
+          <figure class="media" data-label="Slow ability" data-video="../assets/media/override/ability-slow.mp4" data-poster="../assets/media/override/poster-ability-slow.jpg" data-autoplay>
+            <div class="media-frame"></div>
+            <figcaption>Slow ability</figcaption>
+          </figure>
+          <figure class="media" data-label="The arena, mountain side" data-image="../assets/media/override/arena-mountain.jpg">
+            <div class="media-frame"></div>
+            <figcaption>The arena, mountain side</figcaption>
+          </figure>
+          <figure class="media" data-label="The arena, garden side" data-image="../assets/media/override/arena-garden.jpg">
+            <div class="media-frame"></div>
+            <figcaption>The arena, garden side</figcaption>
           </figure>
           </div>
         </div>
