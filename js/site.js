@@ -2,6 +2,7 @@
    Shared behaviour for every page:
    - header border once the page scrolls
    - load sequence trigger
+   - copy buttons
    - media slots (YouTube, local video, image or placeholder)
    ========================================================================== */
 
@@ -19,6 +20,23 @@ if (header) {
   const onScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 8);
   onScroll();
   window.addEventListener("scroll", onScroll, { passive: true });
+}
+
+/* ---- Copy buttons ----------------------------------------------------- */
+/* <button data-copy="text" hidden>: shown only where the browser can copy. */
+if (navigator.clipboard) {
+  document.querySelectorAll("[data-copy]").forEach((button) => {
+    const label = button.textContent;
+    let reset = 0;
+    button.hidden = false;
+    button.setAttribute("aria-live", "polite"); // screen readers hear the result
+    button.addEventListener("click", async () => {
+      const copied = await navigator.clipboard.writeText(button.dataset.copy).then(() => true, () => false);
+      button.textContent = copied ? "Copied" : "Copy failed";
+      clearTimeout(reset);
+      reset = setTimeout(() => (button.textContent = label), 1800);
+    });
+  });
 }
 
 /* ---- Media slots ------------------------------------------------------ */
